@@ -113,8 +113,8 @@ body {
     align-items: center;
     justify-content: center;
     font-family: "Baskervville SC", serif;
-    font-size: 18px !important;
-    letter-spacing: 6px;
+    font-size: 20px !important;
+    letter-spacing: 10px;
     text-align: center;
     color: #107039;
 }
@@ -322,7 +322,7 @@ body {
 }
 .headline {
     font-family: "Baskervville SC", serif;
-    font-size: 3rem;
+    font-size: 4rem;
     color: #107039;
     margin-bottom: 1rem;
 }
