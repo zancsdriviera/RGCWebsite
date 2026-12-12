@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Home')
+@section('body_class', 'home-page')
 
 @push('styles')
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
@@ -144,13 +145,16 @@
                 <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
                     <span class="carousel-control-next-icon"></span>
                 </button>
+                <div class="top_caption my-0 text-center">
+                    <h2 class="top-title">RIVIERA GOLF CLUB</h2>
+                </div>
             </div>
         </div>
 
         {{-- Cards, headline, subheadline, map, contact info --}}
-        <div class="container my-5 text-center">
+        <div class="container my-4 text-center">
             @if ($homepage->headline)
-                <h2 class="fw-bold text-success">{{ $homepage->headline }}</h2>
+                <h2 class="fw-bold text-success headline">{{ $homepage->headline }}</h2>
             @endif
             @if ($homepage->subheadline)
                 <p class="text-muted mb-5">{{ $homepage->subheadline }}</p>

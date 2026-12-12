@@ -60,7 +60,7 @@
 
 </head>
 
-<body>
+<body class="@yield('body_class')">
     <div id="google_translate_element" style="display:none;"></div>
     {{-- Header --}}
     @include('partials.header')

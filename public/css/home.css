@@ -5,6 +5,21 @@ body {
 body {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
+/* Homepage: Position transparent header over carousel */
+.home-page .M1_navbar:not(.sticky) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+}
+
+/* Ensure carousel starts at the top */
+.home-page .main-carousel-wrapper {
+    margin-top: 0;
+}
 
 .carousel-item-next.carousel-item-left,
 .carousel-item-prev.carousel-item-right {
@@ -88,6 +103,27 @@ body {
 .carousel-left-caption-wrapper h3,
 .carousel-left-caption-wrapper p {
     opacity: 0; /* hidden until animation class fires */
+}
+
+.top_caption {
+    padding-top: 50px !important;
+}
+.top-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baskervville SC", serif;
+    font-size: 18px !important;
+    letter-spacing: 6px;
+    text-align: center;
+    color: #107039;
+}
+.top-title::before,
+.top-title::after {
+    content: "";
+    width: 200px;
+    border-bottom: 2px solid #107039;
+    margin: 0 50px;
 }
 
 /* ─── Caption Animation Keyframes ─────────────────────────────────────────── */
@@ -284,7 +320,12 @@ body {
         transform: translateX(220%);
     }
 }
-
+.headline {
+    font-family: "Baskervville SC", serif;
+    font-size: 3rem;
+    color: #107039;
+    margin-bottom: 1rem;
+}
 .carousel-left-caption {
     padding: 0.8rem;
     margin-bottom: 0.5rem;

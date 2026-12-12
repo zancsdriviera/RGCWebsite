@@ -76,8 +76,8 @@ if (ratesDropdown) {
         const cssVisible =
             parseInt(
                 getComputedStyle(document.documentElement).getPropertyValue(
-                    "--visible"
-                )
+                    "--visible",
+                ),
             ) || visible;
         visible = cssVisible;
         maxIndex = Math.max(0, cards.length - visible);
@@ -360,7 +360,8 @@ document.querySelectorAll(".sortable-table").forEach((table) => {
             table
                 .querySelectorAll("th i")
                 .forEach(
-                    (icon) => (icon.className = "bi bi-arrow-down-up sort-icon")
+                    (icon) =>
+                        (icon.className = "bi bi-arrow-down-up sort-icon"),
                 );
             header.querySelector("i").className = asc
                 ? "bi bi-caret-up-fill text-primary"
@@ -369,16 +370,65 @@ document.querySelectorAll(".sortable-table").forEach((table) => {
     });
 });
 
+// Banner-aware Header
 const header = document.querySelector(".M1_navbar");
 const mainContent = document.querySelector("main.m_body");
-const headerOffset = header.offsetTop;
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > headerOffset) {
-        header.classList.add("sticky");
-        mainContent.style.paddingTop = header.offsetHeight + "px"; // prevent content jump
+if (header && mainContent) {
+    const isHomePage = document.body.classList.contains("home-page");
+    const isAboutPage = document.body.classList.contains("about-page");
+
+    if (isHomePage || isAboutPage) {
+        // Identify the banner for each page
+        const banner = isHomePage
+            ? document.querySelector(".main-carousel-wrapper")
+            : document.querySelector(".custom-bg");
+
+        function updateBannerHeader() {
+            if (!banner) return;
+
+            // Get the banner's bottom edge relative to the viewport
+            const bannerBottom = banner.getBoundingClientRect().bottom;
+
+            // Get the full height of the navigation header
+            const headerHeight = header.getBoundingClientRect().height;
+
+            // Hide the header as soon as the banner bottom
+            // touches the header bottom.
+            const shouldStick =
+                window.scrollY > 0 && bannerBottom > headerHeight;
+
+            header.classList.toggle("sticky", shouldStick);
+
+            // Prevent content shifting
+            mainContent.style.paddingTop = "0px";
+        }
+
+        window.addEventListener("scroll", updateBannerHeader, {
+            passive: true,
+        });
+
+        window.addEventListener("resize", updateBannerHeader);
+
+        updateBannerHeader();
     } else {
-        header.classList.remove("sticky");
-        mainContent.style.paddingTop = "0px";
+        // Preserve existing sticky behavior on other pages
+        const headerOffset = header.offsetTop;
+
+        function updateStickyHeader() {
+            const shouldStick = window.scrollY > headerOffset;
+
+            header.classList.toggle("sticky", shouldStick);
+
+            mainContent.style.paddingTop = shouldStick
+                ? header.offsetHeight + "px"
+                : "0px";
+        }
+
+        window.addEventListener("scroll", updateStickyHeader, {
+            passive: true,
+        });
+
+        updateStickyHeader();
     }
-});
+}

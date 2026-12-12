@@ -13,40 +13,49 @@
     top: 0;
     left: 0;
     right: 0;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
 } /* Top contact bar */
 .top-contact-bar {
-    background: linear-gradient(90deg, #107039, #8bc34a);
-    color: white;
+    /* background: linear-gradient(90deg, #107039, #8bc34a); */
+    color: rgb(255, 255, 255);
     padding: 6px 0;
     font-size: 1.2rem;
     font-weight: bold;
 }
 .social-icon {
+    display: inline-block;
     font-size: 1.1rem;
     transition: all 0.2s ease;
     margin-left: 12px;
     text-decoration: none !important;
 }
-/* Hide any pseudo-elements that might be showing underscores */
+
+/* Hide pseudo-elements */
 .social-icon::before,
 .social-icon::after {
     display: none !important;
     content: none !important;
 }
 
-/* Ensure no text decoration */
+/* Default icon color */
 .social-icon i {
     font-style: normal;
+    color: rgb(255, 255, 255);
+    transition: color 0.2s ease;
 }
-.social-icon:hover {
+
+/* Hover effect */
+.social-icon:hover,
+.social-icon:hover i {
     color: #18e633 !important;
+}
+
+.social-icon:hover {
     transform: translateY(-2px);
-} /* Navbar */
+}
 .main-navbar {
     padding: 6px 0;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
-    background: rgb(255, 255, 255);
+    /* box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); */
+    background: rgba(255, 255, 255, 0);
 }
 .navbar-brand img {
     height: 70px; /* shrink logo */
@@ -70,8 +79,9 @@
 .nav-link {
     font-size: 16px;
     color: #256335 !important;
+    font-weight: 500;
     padding: 10px 16px !important;
-    border-radius: 6px;
+    border-radius: 18px;
     transition: all 0.1s ease;
 }
 .nav-link:hover {
@@ -81,7 +91,7 @@
 }
 .nav-link.active {
     color: #256335 !important;
-    background-color: #f0f7f3;
+    background-color: #f0f7f380;
     font-weight: bold;
     position: relative;
 }
@@ -165,7 +175,7 @@
     text-decoration-color: #c9c9c9;
 }
 .phone-link {
-    color: #fff; /* white text */
+    color: rgb(255, 255, 255);
     text-decoration: none; /* remove underline */
 }
 .phone-link:hover {

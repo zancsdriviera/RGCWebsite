@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About Us')
+@section('body_class', 'about-page')
 
 @push('styles')
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
