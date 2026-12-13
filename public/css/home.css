@@ -75,15 +75,113 @@ body {
     opacity: 0; /* hidden until animation class fires */
 }
 
-.carousel-inner > .carousel-item > .carousel-caption {
-    width: auto !important;
-    display: inline-block !important;
+/* First slide: transparent caption with white text */
+.carousel-inner > .carousel-item:first-child > .carousel-caption {
+    width: 90% !important;
+    max-width: 900px;
+    display: block !important;
     left: 50% !important;
+    bottom: 55px;
     transform: translateX(-50%) !important;
-    background: linear-gradient(to right, #206423, #2e7d32, #36c940);
-    padding: 8px 30px;
-    border-radius: 12px;
-    bottom: 40px;
+    background: transparent !important;
+    padding: 0;
+    border-radius: 0;
+    text-align: center;
+}
+
+.carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
+    font-family: "Baskervville SC", serif;
+    font-size: clamp(30px, 5vw, 64px) !important;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* Small WELCOME TO text */
+.first-slide-welcome {
+    position: absolute;
+    left: 50%;
+    bottom: 135px;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    z-index: 10;
+
+    font-family: "Baskervville SC", serif;
+    font-size: clamp(15px, 2vw, 22px);
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.75);
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Mobile positioning */
+@media (max-width: 768px) {
+    .carousel-inner > .carousel-item:first-child > .carousel-caption {
+        bottom: 35px;
+        width: 95% !important;
+    }
+
+    .carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
+        font-size: clamp(24px, 7vw, 38px) !important;
+        letter-spacing: 1px;
+    }
+
+    .first-slide-welcome {
+        bottom: 95px;
+        font-size: 15px;
+        letter-spacing: 3px;
+    }
+}
+/* Welcome text above the first carousel caption */
+.first-slide-welcome {
+    position: absolute;
+    left: 50%;
+    bottom: 112px;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    z-index: 10;
+
+    font-family: "Baskervville SC", serif;
+    font-size: clamp(18px, 2.4vw, 30px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Welcome text entrance animation */
+@keyframes welcomeTextZoomIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(12px) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+.caption-anim-zoom .first-slide-welcome {
+    animation: welcomeTextZoomIn 1.2s ease-out 0.3s forwards;
+}
+
+/* Mobile positioning */
+@media (max-width: 768px) {
+    .first-slide-welcome {
+        bottom: 62px;
+        font-size: clamp(16px, 4.5vw, 22px);
+        letter-spacing: 2px;
+    }
 }
 
 /* Left caption (carousels 4–5): hide wrapper + h3 + p */
@@ -585,5 +683,67 @@ p.caption_description {
         padding-left: 2rem !important;
         top: 110px !important;
         height: 70% !important;
+    }
+}
+/* First slide title styling */
+.carousel-inner > .carousel-item:first-child > .carousel-caption {
+    position: absolute;
+    left: 50% !important;
+    bottom: 55px !important;
+    transform: translateX(-50%) !important;
+    width: 95% !important;
+    max-width: 1100px;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0;
+    text-align: center;
+}
+
+.carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
+    margin: 0;
+    font-family: "Baskervville SC", serif;
+    font-size: clamp(40px, 5.2vw, 72px) !important;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 1px;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* WELCOME TO text */
+.first-slide-welcome {
+    position: absolute;
+    left: 50%;
+    bottom: 130px !important;
+    transform: translateX(-50%);
+    width: 90%;
+    z-index: 10;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .carousel-inner > .carousel-item:first-child > .carousel-caption {
+        bottom: 30px !important;
+    }
+
+    .carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
+        font-size: clamp(27px, 7vw, 42px) !important;
+        letter-spacing: 0;
+    }
+
+    .first-slide-welcome {
+        bottom: 85px !important;
+        font-size: 14px;
+        letter-spacing: 1px;
     }
 }

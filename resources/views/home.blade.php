@@ -48,6 +48,12 @@
                                 class="d-block w-100 carousel-img" alt="Carousel {{ $i }}">
 
                             @if ($caption)
+                                @if ($i == 1)
+                                    <div class="first-slide-welcome">
+                                        WELCOME TO
+                                    </div>
+                                @endif
+
                                 <div class="carousel-caption">
                                     <h3>{{ $caption }}</h3>
                                 </div>
