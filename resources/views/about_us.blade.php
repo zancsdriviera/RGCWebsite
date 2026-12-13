@@ -35,7 +35,7 @@
         </div>
     </div>
 
-    <section class="profile_container py-6"> <!-- full-bleed background -->
+    <section class="profile_container backswing-section py-6"> <!-- full-bleed background -->
         <div class="container my-0">
             <div class="row align-items-center">
                 <!-- Left side: caption + description -->
@@ -82,7 +82,7 @@
             </div>
         </div>
     </section>
-    <section class="profile_container py-6"> <!-- full-bleed background -->
+    <section class="profile_container backswing-section py-6"> <!-- full-bleed background -->
         <div class="container my-0">
             <div class="row align-items-center">
                 <!-- Left side: caption + description -->
@@ -111,8 +111,6 @@
                 <hr class="shadow-hr">
             </div>
         </div>
-    </section>
-    <section class="profile_container py-0"> <!-- full-bleed background -->
         <div class="container my-0">
             <div class="row align-items-center pb-5">
                 <!-- Right side: image -->
@@ -380,20 +378,22 @@
 
 
     {{-- Values / Core Principles --}}
-    <div class="values-container container my-5">
-        <ul class="values-list list-unstyled mb-0">
-            @if (!empty($aboutUs->values))
-                @foreach ($aboutUs->values as $value)
-                    <li class="value-item d-flex align-items-center">
-                        <img src="{{ \Illuminate\Support\Str::startsWith($value['icon'], ['http://', 'https://']) ? $value['icon'] : asset('storage/' . $value['icon']) }}"
-                            alt="{{ $value['title'] }} icon" class="value-icon">
-                        <div class="value-copy">
-                            <span class="value-title">{{ $value['title'] }}:</span>
-                            <span class="value-desc">{{ $value['description'] }}</span>
-                        </div>
-                    </li>
-                @endforeach
-            @endif
-        </ul>
-    </div>
+    <section class="backswing-section py-5">
+        <div class="values-container container my-0">
+            <ul class="values-list list-unstyled mb-0">
+                @if (!empty($aboutUs->values))
+                    @foreach ($aboutUs->values as $value)
+                        <li class="value-item d-flex align-items-center">
+                            <img src="{{ \Illuminate\Support\Str::startsWith($value['icon'], ['http://', 'https://']) ? $value['icon'] : asset('storage/' . $value['icon']) }}"
+                                alt="{{ $value['title'] }} icon" class="value-icon">
+                            <div class="value-copy">
+                                <span class="value-title">{{ $value['title'] }}:</span>
+                                <span class="value-desc">{{ $value['description'] }}</span>
+                            </div>
+                        </li>
+                    @endforeach
+                @endif
+            </ul>
+        </div>
+    </section>
 @endsection

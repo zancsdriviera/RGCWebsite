@@ -150,54 +150,59 @@
                 </button>
                 <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
                     <span class="carousel-control-next-icon"></span>
-                </button>
-                <div class="top_caption my-0 text-center">
-                    <h2 class="top-title">RIVIERA GOLF CLUB</h2>
-                </div>
+
             </div>
         </div>
 
         {{-- Cards, headline, subheadline, map, contact info --}}
-        <div class="container my-4 text-center">
-            @if ($homepage->headline)
-                <h2 class="fw-bold text-success headline">{{ $homepage->headline }}</h2>
-            @endif
-            @if ($homepage->subheadline)
-                <p class="text-muted mb-5">{{ $homepage->subheadline }}</p>
-            @endif
+        <section class="homepage-content-bg">
+            </button>
+            <div class="top_caption my-0 text-center">
+                <h2 class="top-title">RIVIERA GOLF CLUB</h2>
+            </div>
+            <div class="container my-4 text-center">
+                @if ($homepage->headline)
+                    <h2 class="fw-bold text-success headline">{{ $homepage->headline }}</h2>
+                @endif
+                @if ($homepage->subheadline)
+                    <p class="text-muted mb-5">{{ $homepage->subheadline }}</p>
+                @endif
 
-            <div class="row g-4 justify-content-center">
-                @php
-                    $cardIcons = ['bi-flag', 'bi-building', 'bi-calendar-event'];
-                    $cardLinks = ['/courses', '/about_us', '/tournament_gallery'];
-                @endphp
-
-                @for ($i = 1; $i <= 3; $i++)
+                <div class="row g-4 justify-content-center">
                     @php
-                        $cardImg = $homepage->{'card' . $i . '_image'} ?? "images/HOME/CardImages/Card-image_{$i}.jpg";
-                        $cardTitle =
-                            $homepage->{'card' . $i . '_title'} ?? ['OUR COURSES', 'CLUB HISTORY', 'EVENTS'][$i - 1];
-                        $cardIcon = $cardIcons[$i - 1];
-                        $cardLink = $cardLinks[$i - 1];
+                        $cardIcons = ['bi-flag', 'bi-building', 'bi-calendar-event'];
+                        $cardLinks = ['/courses', '/about_us', '/tournament_gallery'];
                     @endphp
 
-                    <div class="col-md-4">
-                        <a href="{{ url($cardLink) }}" class="text-decoration-none">
-                            <div class="card shadow h-100">
-                                <img src="{{ \Illuminate\Support\Str::startsWith($cardImg, ['http://', 'https://']) ? $cardImg : asset('storage/' . $cardImg) }}"
-                                    class="card-img-top" alt="{{ $cardTitle }}">
-                                <div class="card-body text-center">
-                                    <i class="bi {{ $cardIcon }} fs-1 text-success"></i>
-                                    <h5 class="mt-3 fw-bold text-dark">{{ $cardTitle }}</h5>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                @endfor
-            </div>
-        </div>
+                    @for ($i = 1; $i <= 3; $i++)
+                        @php
+                            $cardImg =
+                                $homepage->{'card' . $i . '_image'} ?? "images/HOME/CardImages/Card-image_{$i}.jpg";
+                            $cardTitle =
+                                $homepage->{'card' . $i . '_title'} ??
+                                ['OUR COURSES', 'CLUB HISTORY', 'EVENTS'][$i - 1];
+                            $cardIcon = $cardIcons[$i - 1];
+                            $cardLink = $cardLinks[$i - 1];
+                        @endphp
 
+                        <div class="col-md-4">
+                            <a href="{{ url($cardLink) }}" class="text-decoration-none">
+                                <div class="card shadow h-100">
+                                    <img src="{{ \Illuminate\Support\Str::startsWith($cardImg, ['http://', 'https://']) ? $cardImg : asset('storage/' . $cardImg) }}"
+                                        class="card-img-top" alt="{{ $cardTitle }}">
+                                    <div class="card-body text-center">
+                                        <i class="bi {{ $cardIcon }} fs-1 text-success"></i>
+                                        <h5 class="mt-3 fw-bold text-dark">{{ $cardTitle }}</h5>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    @endfor
+                </div>
+            </div>
+        </section>
         <div class="container-fluid solid-bg text-center py-4">
+
             <i class="bi bi-telephone-outbound-fill" style="font-size:17px;"></i>
             <span class="ms-1 d-inline-block">
                 For more information, please contact us at (046) 409-1077

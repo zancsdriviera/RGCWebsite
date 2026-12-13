@@ -814,3 +814,14 @@ body {
         line-height: 1.2;
     }
 }
+/* BACKSWING section background */
+.about-page .backswing-section {
+    background-color: #f7f8f5;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.68)),
+        url("https://ik.imagekit.io/w87y1vfrm/BG_image/Coconut1.png");
+
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+}

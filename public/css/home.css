@@ -909,3 +909,23 @@ p.caption_description {
 .home-page textarea {
     font-family: "Segoe UI", sans-serif;
 }
+/* Homepage content background */
+.homepage-content-bg {
+    background-color: #f7f8f5;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.68)),
+        url("https://ik.imagekit.io/w87y1vfrm/BG_image/Coconut1.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 1px 0 25px;
+}
+
+/* Mobile background adjustment */
+@media (max-width: 768px) {
+    .homepage-content-bg {
+        background-position: center center;
+        background-attachment: scroll;
+    }
+}
