@@ -432,3 +432,40 @@ if (header && mainContent) {
         updateStickyHeader();
     }
 }
+/* ==========================================
+   MOBILE SIDEBAR FADE TRANSITION
+========================================== */
+
+const mobileSidebar = document.getElementById("mainNavbar");
+
+if (mobileSidebar) {
+    // Opening animation
+    mobileSidebar.addEventListener("show.bs.collapse", function (event) {
+        if (event.target !== this) return;
+
+        this.classList.remove("sidebar-closing");
+        this.classList.add("sidebar-opening");
+    });
+
+    // Opening animation completed
+    mobileSidebar.addEventListener("shown.bs.collapse", function (event) {
+        if (event.target !== this) return;
+
+        this.classList.remove("sidebar-opening");
+    });
+
+    // Closing animation
+    mobileSidebar.addEventListener("hide.bs.collapse", function (event) {
+        if (event.target !== this) return;
+
+        this.classList.remove("sidebar-opening");
+        this.classList.add("sidebar-closing");
+    });
+
+    // Closing animation completed
+    mobileSidebar.addEventListener("hidden.bs.collapse", function (event) {
+        if (event.target !== this) return;
+
+        this.classList.remove("sidebar-closing");
+    });
+}

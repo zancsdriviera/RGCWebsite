@@ -8,11 +8,16 @@
     <link href="{{ asset('css/about_us.css') }}" rel="stylesheet">
 @endpush
 @section('content')
-    <div class="container-fluid custom-bg text-center d-flex align-items-center justify-content-center">
-        <h1 class="bigCaption text-white ">PLAYING THE COURSE 25 YEARS OF THE RIVIERA GOLF LIFESTYLE</h1>
+    <div class="container-fluid custom-bg text-center d-flex flex-column align-items-center justify-content-center">
+
+        <h2 class="top-title mt-5 mb-4">PLAYING THE COURSE</h2>
+
+        <h1 class="bigCaption text-white mb-0">
+            25 Years of the <br> Riviera Golf Lifestyle
+        </h1>
+
     </div>
     <div class="divider1">
-
     </div>
     <div class="top_caption container-fluid p-0 m-0">
         <div class="row g-0 align-items-stretch">

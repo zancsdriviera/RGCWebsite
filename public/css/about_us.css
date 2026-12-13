@@ -80,6 +80,12 @@ body {
     font-family: "Anton", Arial, sans-serif;
     font-size: 64px;
     letter-spacing: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
 }
 .custom-bg h1 {
     font-family: "Anton", Arial, sans-serif;
@@ -141,6 +147,34 @@ body {
 .container-fluid.p-0.m-0 {
     margin: 0;
     padding: 0;
+}
+.top_caption {
+    padding-top: 50px !important;
+}
+.top-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baskervville SC", serif;
+    font-size: 20px !important;
+    letter-spacing: 10px;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 20px !important;
+}
+.top-title::before,
+.top-title::after {
+    content: "";
+    width: 200px;
+    border-bottom: 2px solid #ffffff;
+    margin: 0 50px;
+}
+.bigCaption {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 45px !important;
+    letter-spacing: 10px;
+    text-align: center;
+    color: #ffffff;
 }
 
 /* remove gutters & ensure rows are flush */

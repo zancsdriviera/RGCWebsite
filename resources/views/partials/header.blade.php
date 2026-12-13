@@ -8,6 +8,12 @@
         ->get();
 
     $headerSettings = \App\Models\MenuSetting::getHeaderSettings();
+    $headerLogo =
+        $headerSettings && $headerSettings->header_logo_path
+            ? (\Illuminate\Support\Str::startsWith($headerSettings->header_logo_path, ['http://', 'https://'])
+                ? $headerSettings->header_logo_path
+                : asset('storage/' . $headerSettings->header_logo_path))
+            : asset('images/RivieraHeaderLogo.png');
 
     // Define which URLs/routes should activate the COURSES button
     $coursesActiveUrls = ['courses', 'langer', 'couples'];
@@ -47,23 +53,32 @@
     <!-- Main navbar -->
     <nav class="navbar navbar-expand-lg navbar-light main-navbar px-3">
         <a class="navbar-brand d-flex align-items-center" href="{{ route('home.frontend') }}">
-            @if ($headerSettings && $headerSettings->header_logo_path)
-                <img src="{{ \Illuminate\Support\Str::startsWith($headerSettings->header_logo_path, ['http://', 'https://']) ? $headerSettings->header_logo_path : asset('storage/' . $headerSettings->header_logo_path) }}"
-                    alt="Riviera Golf Club" height="80">
-            @else
-                <img src="{{ asset('images/RivieraHeaderLogo.png') }}" alt="Riviera Golf Club" height="80">
-            @endif
-            <span class="brand-text ms-2">{{ $headerSettings->brand_text ?? 'RIVIERA GOLF CLUBZ' }}</span>
+            <img src="{{ $headerLogo }}" alt="Riviera Golf Club" height="80">
+            <span class="brand-text ms-2">{{ $headerSettings->brand_text ?? 'RIVIERA GOLF CLUB' }}</span>
         </a>
 
         <!-- Mobile toggle button -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+
             <span class="navbar-toggler-icon"></span>
+            <span class="mobile-menu-label">MENU</span>
+
         </button>
 
         <!-- Menu links with proper spacing -->
         <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto">
+            <!-- Mobile Sidebar Header -->
+            <div class="mobile-sidebar-header d-lg-none">
+                <a href="{{ route('home.frontend') }}" class="mobile-sidebar-logo">
+                    <img src="{{ $headerLogo }}" alt="Riviera Golf Club">
+                </a>
+
+                <button class="mobile-sidebar-close" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar" aria-label="Close navigation">
+                    &times;
+                </button>
+            </div>
+            <ul class="navbar-nav ms-auto d-none d-lg-flex">
                 @foreach ($mainMenus as $menu)
                     @php
                         $url = $menu->route_name ? route($menu->route_name) : $menu->url ?? '#';
@@ -192,6 +207,117 @@
                     </li>
                 @endif
             </ul>
+            <!-- Mobile Sidebar Navigation -->
+            <ul class="mobile-sidebar-nav d-lg-none" id="mobileSidebarNav">
+
+                {{-- Main menu links --}}
+                @foreach ($mainMenus as $menu)
+                    @php
+                        $url = $menu->route_name ? route($menu->route_name) : $menu->url ?? '#';
+
+                        if ($menu->menu_key == 'courses' || strtolower($menu->menu_label) == 'courses') {
+                            $currentPath = request()->path();
+                            $isActive =
+                                in_array($currentPath, $coursesActiveUrls) ||
+                                in_array(explode('/', $currentPath)[0], $coursesActiveUrls);
+                        } else {
+                            $isActive =
+                                request()->is(trim(parse_url($url, PHP_URL_PATH), '/')) ||
+                                ($menu->route_name && request()->routeIs($menu->route_name));
+                        }
+                    @endphp
+
+                    <li>
+                        <a href="{{ $url }}" class="mobile-menu-link {{ $isActive ? 'active' : '' }}">
+                            {{ $menu->menu_label }}
+                        </a>
+                    </li>
+                @endforeach
+
+                {{-- Expandable dropdown menus --}}
+                @foreach ($dropdownParents as $parent)
+                    @php
+                        $childrenByCategory = \App\Models\MenuSetting::where('parent_key', $parent->menu_key)
+                            ->where('is_active', true)
+                            ->orderBy('order')
+                            ->get()
+                            ->groupBy('category');
+
+                        $isParentActive = false;
+
+                        foreach ($childrenByCategory as $category => $categoryChildren) {
+                            foreach ($categoryChildren as $child) {
+                                $childUrl = $child->route_name ? route($child->route_name) : $child->url ?? '#';
+
+                                if (
+                                    request()->is(trim(parse_url($childUrl, PHP_URL_PATH), '/')) ||
+                                    ($child->route_name && request()->routeIs($child->route_name))
+                                ) {
+                                    $isParentActive = true;
+                                    break 2;
+                                }
+                            }
+                        }
+                    @endphp
+
+                    @if ($childrenByCategory->count() > 0)
+                        <li class="mobile-menu-section">
+
+                            <button type="button" class="mobile-menu-parent {{ $isParentActive ? 'active' : '' }}"
+                                data-bs-toggle="collapse" data-bs-target="#mobileSubmenu{{ $parent->id }}"
+                                aria-expanded="{{ $isParentActive ? 'true' : 'false' }}">
+
+                                <span>{{ $parent->menu_label }}</span>
+                                <i class="bi bi-chevron-down"></i>
+                            </button>
+
+                            <div class="collapse mobile-submenu {{ $isParentActive ? 'show' : '' }}"
+                                id="mobileSubmenu{{ $parent->id }}">
+
+                                @foreach ($childrenByCategory as $category => $categoryChildren)
+                                    @if ($category)
+                                        <div class="mobile-submenu-heading">
+                                            {{ $category }}
+                                        </div>
+                                    @endif
+
+                                    @foreach ($categoryChildren as $child)
+                                        @php
+                                            $childUrl = $child->route_name
+                                                ? route($child->route_name)
+                                                : $child->url ?? '#';
+
+                                            $isChildActive =
+                                                request()->is(trim(parse_url($childUrl, PHP_URL_PATH), '/')) ||
+                                                ($child->route_name && request()->routeIs($child->route_name));
+                                        @endphp
+
+                                        <a href="{{ $childUrl }}"
+                                            class="mobile-submenu-link {{ $isChildActive ? 'active' : '' }}">
+                                            {{ $child->menu_label }}
+                                        </a>
+                                    @endforeach
+                                @endforeach
+                            </div>
+                        </li>
+                    @endif
+                @endforeach
+
+                {{-- Live Scoring --}}
+                @if ($liveHeader)
+                    <li>
+                        <a href="{{ route('live-scores') }}"
+                            class="mobile-menu-link {{ request()->routeIs('live-scores') ? 'active' : '' }}">
+                            LIVE SCORING
+                        </a>
+                    </li>
+                @endif
+
+            </ul>
         </div>
+        <!-- Mobile Sidebar Background Overlay -->
+        <button class="mobile-sidebar-overlay" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-label="Close navigation menu">
+        </button>
     </nav>
 </div>
