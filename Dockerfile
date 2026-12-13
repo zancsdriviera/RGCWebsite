@@ -84,4 +84,4 @@ RUN composer install \
 
 EXPOSE 10000
 
-CMD ["apache2-foreground"]
+CMD ["sh", "-c", "php artisan view:clear && exec apache2-foreground"]
