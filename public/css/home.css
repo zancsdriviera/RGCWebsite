@@ -2,10 +2,15 @@ html,
 body {
     overflow-x: hidden;
 }
+
 body {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", sans-serif;
 }
-/* Homepage: Position transparent header over carousel */
+
+/* ==========================================
+   HOMEPAGE HEADER
+========================================== */
+
 .home-page .M1_navbar:not(.sticky) {
     position: absolute;
     top: 0;
@@ -16,10 +21,13 @@ body {
     background: transparent;
 }
 
-/* Ensure carousel starts at the top */
 .home-page .main-carousel-wrapper {
     margin-top: 0;
 }
+
+/* ==========================================
+   MAIN CAROUSEL
+========================================== */
 
 .carousel-item-next.carousel-item-left,
 .carousel-item-prev.carousel-item-right {
@@ -27,7 +35,6 @@ body {
     transform: scale(1.1);
 }
 
-/* Full-screen carousel wrapper */
 .carousel-item {
     height: 100vh;
     width: 100%;
@@ -35,7 +42,6 @@ body {
     position: relative;
 }
 
-/* Images fully cover the wrapper without distortion */
 .carousel-item img,
 .carousel-img-wrapper img {
     width: 100%;
@@ -50,9 +56,10 @@ body {
     position: relative;
 }
 
-/* ─── Default: hide all captions before animation class is applied ─────────── */
+/* ==========================================
+   DEFAULT CAROUSEL CAPTIONS
+========================================== */
 
-/* Center captions (carousels 1–3 + dynamic): hide div + h3 */
 .carousel-caption {
     bottom: 20px;
     left: 50%;
@@ -63,98 +70,60 @@ body {
     padding: 10px 15px;
     background: rgba(37, 99, 53, 0.85);
     border-radius: 10px;
-    opacity: 0; /* hidden until animation class fires */
+    opacity: 0;
 }
 
 .carousel-caption h3 {
-    font-family: "Baskervville SC", serif;
     color: #fff;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     font-size: clamp(16px, 3vw, 28px);
     line-height: 1.2;
-    opacity: 0; /* hidden until animation class fires */
+    opacity: 0;
 }
 
-/* First slide: transparent caption with white text */
+/* ==========================================
+   CAROUSEL 1
+========================================== */
+
 .carousel-inner > .carousel-item:first-child > .carousel-caption {
-    width: 90% !important;
-    max-width: 900px;
-    display: block !important;
+    position: absolute;
     left: 50% !important;
-    bottom: 55px;
+    bottom: 55px !important;
     transform: translateX(-50%) !important;
+    width: 95% !important;
+    max-width: 1100px;
+    display: block !important;
+    padding: 0 !important;
     background: transparent !important;
-    padding: 0;
     border-radius: 0;
     text-align: center;
 }
 
 .carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
-    font-family: "Baskervville SC", serif;
-    font-size: clamp(30px, 5vw, 64px) !important;
+    margin: 0;
+    font-size: clamp(40px, 5.2vw, 72px) !important;
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: 3px;
-    color: #ffffff;
-    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.75);
+    line-height: 1.05;
+    letter-spacing: 1px;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.65);
 }
 
-/* Small WELCOME TO text */
+/* WELCOME TO */
 .first-slide-welcome {
     position: absolute;
     left: 50%;
-    bottom: 135px;
+    bottom: 130px !important;
     transform: translateX(-50%);
     width: 90%;
-    text-align: center;
     z-index: 10;
-
-    font-family: "Baskervville SC", serif;
-    font-size: clamp(15px, 2vw, 22px);
+    text-align: center;
+    font-size: 18px;
     font-weight: 400;
-    letter-spacing: 5px;
-    color: #ffffff;
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.75);
-
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Mobile positioning */
-@media (max-width: 768px) {
-    .carousel-inner > .carousel-item:first-child > .carousel-caption {
-        bottom: 35px;
-        width: 95% !important;
-    }
-
-    .carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
-        font-size: clamp(24px, 7vw, 38px) !important;
-        letter-spacing: 1px;
-    }
-
-    .first-slide-welcome {
-        bottom: 95px;
-        font-size: 15px;
-        letter-spacing: 3px;
-    }
-}
-/* Welcome text above the first carousel caption */
-.first-slide-welcome {
-    position: absolute;
-    left: 50%;
-    bottom: 112px;
-    transform: translateX(-50%);
-    width: 90%;
-    text-align: center;
-    z-index: 10;
-
-    font-family: "Baskervville SC", serif;
-    font-size: clamp(18px, 2.4vw, 30px);
-    font-weight: 600;
-    letter-spacing: 3px;
-    color: #ffffff;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
-
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.65);
     opacity: 0;
     pointer-events: none;
 }
@@ -175,16 +144,40 @@ body {
     animation: welcomeTextZoomIn 1.2s ease-out 0.3s forwards;
 }
 
-/* Mobile positioning */
-@media (max-width: 768px) {
-    .first-slide-welcome {
-        bottom: 62px;
-        font-size: clamp(16px, 4.5vw, 22px);
-        letter-spacing: 2px;
-    }
+/* ==========================================
+   CAROUSEL 2 AND 3
+========================================== */
+
+.carousel-inner > .carousel-item:nth-child(2) > .carousel-caption,
+.carousel-inner > .carousel-item:nth-child(3) > .carousel-caption {
+    position: absolute;
+    left: 50% !important;
+    bottom: 55px !important;
+    transform: translateX(-50%) !important;
+    width: 95% !important;
+    max-width: 1100px;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0;
+    text-align: center;
 }
 
-/* Left caption (carousels 4–5): hide wrapper + h3 + p */
+.carousel-inner > .carousel-item:nth-child(2) > .carousel-caption h3,
+.carousel-inner > .carousel-item:nth-child(3) > .carousel-caption h3 {
+    margin: 0;
+    font-size: clamp(34px, 4.5vw, 62px) !important;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 1px;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* ==========================================
+   LEFT CAROUSEL CAPTIONS (CAROUSELS 4–5)
+========================================== */
+
 .carousel-left-caption-wrapper {
     position: absolute;
     bottom: 20px;
@@ -195,38 +188,73 @@ body {
     border: 1px solid #fff;
     border-radius: 10px;
     backdrop-filter: blur(2px);
-    opacity: 0; /* hidden until animation class fires */
+    opacity: 0;
 }
 
 .carousel-left-caption-wrapper h3,
 .carousel-left-caption-wrapper p {
-    opacity: 0; /* hidden until animation class fires */
+    opacity: 0;
 }
 
-.top_caption {
-    padding-top: 50px !important;
+.carousel-left-caption {
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    max-width: 100%;
 }
+
+.carousel-left-caption-wrapper h3 {
+    margin: 0;
+}
+
+.caption-style {
+    font-size: clamp(18px, 4vw, 48px);
+    text-decoration: underline;
+    text-underline-offset: 15px;
+    text-decoration-thickness: 5px;
+    transform: translateY(-15px);
+}
+
+p.caption_description {
+    font-size: clamp(12px, 2.8vw, 24px);
+    line-height: 1.4;
+}
+
+/* ==========================================
+   HOMEPAGE TOP CAPTION
+========================================== */
+
+.top_caption {
+    padding-top: clamp(25px, 3vw, 45px) !important;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
 .top-title {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: "Baskervville SC", serif;
-    font-size: 20px !important;
-    letter-spacing: 10px;
+    font-size: clamp(15px, 1.4vw, 20px) !important;
+    letter-spacing: clamp(3px, 0.55vw, 8px);
+    line-height: 1.3;
     text-align: center;
     color: #107039;
+    white-space: nowrap;
 }
+
 .top-title::before,
 .top-title::after {
     content: "";
-    width: 200px;
+    flex: 0 1 clamp(35px, 10vw, 180px);
+    width: clamp(35px, 10vw, 180px);
     border-bottom: 2px solid #107039;
-    margin: 0 50px;
+    margin: 0 clamp(10px, 2vw, 32px);
 }
 
-/* ─── Caption Animation Keyframes ─────────────────────────────────────────── */
+/* ==========================================
+   CAROUSEL ANIMATIONS
+========================================== */
 
-/* Carousel 1: ZOOM – whole caption div + h3 scale up */
+/* Carousel 1: ZOOM */
 @keyframes captionDivZoomIn {
     from {
         opacity: 0;
@@ -237,6 +265,7 @@ body {
         transform: translateX(-50%) scale(1);
     }
 }
+
 @keyframes captionH3ZoomIn {
     from {
         opacity: 0;
@@ -248,7 +277,7 @@ body {
     }
 }
 
-/* Carousel 2: FLOAT UP – whole caption div + h3 slide up */
+/* Carousel 2: FLOAT UP */
 @keyframes captionDivFloatUp {
     from {
         opacity: 0;
@@ -259,6 +288,7 @@ body {
         transform: translateX(-50%) translateY(0);
     }
 }
+
 @keyframes captionH3FloatUp {
     from {
         opacity: 0;
@@ -270,7 +300,7 @@ body {
     }
 }
 
-/* Carousel 3: WIPE – whole caption div + h3 reveal left to right */
+/* Carousel 3: WIPE */
 @keyframes captionDivWipe {
     from {
         opacity: 1;
@@ -283,6 +313,7 @@ body {
         transform: translateX(-50%);
     }
 }
+
 @keyframes captionH3Wipe {
     from {
         opacity: 1;
@@ -294,7 +325,7 @@ body {
     }
 }
 
-/* Carousels 4 & 5: FADE – wrapper + h3 + p fade in */
+/* Carousels 4–5: FADE */
 @keyframes captionFadeIn {
     from {
         opacity: 0;
@@ -304,13 +335,14 @@ body {
     }
 }
 
-/* ─── Animation classes applied by JS ────────────────────────────────────── */
+/* Animation classes */
 
 /* ZOOM */
 .caption-anim-zoom .carousel-caption {
     animation: captionDivZoomIn 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s
         forwards;
 }
+
 .caption-anim-zoom .carousel-caption h3 {
     animation: captionH3ZoomIn 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s
         forwards;
@@ -320,6 +352,7 @@ body {
 .caption-anim-float-up .carousel-caption {
     animation: captionDivFloatUp 1.2s ease-out 0.3s forwards;
 }
+
 .caption-anim-float-up .carousel-caption h3 {
     animation: captionH3FloatUp 1.2s ease-out 0.3s forwards;
 }
@@ -328,6 +361,7 @@ body {
 .caption-anim-wipe .carousel-caption {
     animation: captionDivWipe 1.3s ease-out 0.3s forwards;
 }
+
 .caption-anim-wipe .carousel-caption h3 {
     animation: captionH3Wipe 1.3s ease-out 0.3s forwards;
 }
@@ -336,14 +370,19 @@ body {
 .caption-anim-fade .carousel-left-caption-wrapper {
     animation: captionFadeIn 0.9s ease 0.2s forwards;
 }
+
 .caption-anim-fade .carousel-left-caption-wrapper h3 {
     animation: captionFadeIn 0.9s ease 0.35s forwards;
 }
+
 .caption-anim-fade .carousel-left-caption-wrapper p {
     animation: captionFadeIn 0.9s ease 0.5s forwards;
 }
 
-/*---------------------------------*/
+/* ==========================================
+   CLOUD EFFECT
+========================================== */
+
 .cloud-layer {
     position: absolute;
     width: 100%;
@@ -365,6 +404,7 @@ body {
     left: 100%;
     animation: cloudMoveLeft1 30s linear infinite;
 }
+
 .cloud-left.layer-2 img {
     top: 40%;
     left: 120%;
@@ -379,6 +419,7 @@ body {
     animation: cloudMoveRight1 35s linear infinite;
     opacity: 0.6;
 }
+
 .cloud-right.layer-4 img {
     top: 60%;
     left: -700px;
@@ -394,6 +435,7 @@ body {
         transform: translateX(-200%);
     }
 }
+
 @keyframes cloudMoveLeft2 {
     from {
         transform: translateX(0);
@@ -402,6 +444,7 @@ body {
         transform: translateX(-220%);
     }
 }
+
 @keyframes cloudMoveRight1 {
     from {
         transform: translateX(0);
@@ -410,6 +453,7 @@ body {
         transform: translateX(200%);
     }
 }
+
 @keyframes cloudMoveRight2 {
     from {
         transform: translateX(0);
@@ -418,56 +462,56 @@ body {
         transform: translateX(220%);
     }
 }
+
+/* ==========================================
+   HOMEPAGE HEADLINE AND SUBHEADLINE
+========================================== */
+
 .headline {
-    font-family: "Baskervville SC", serif;
-    font-size: 4rem;
+    font-size: clamp(32px, 4vw, 56px);
     color: #107039;
-    margin-bottom: 1rem;
+    line-height: 1.2;
+    margin-bottom: 15px !important;
 }
-.carousel-left-caption {
-    padding: 0.8rem;
-    margin-bottom: 0.5rem;
-    max-width: 100%;
+
+.home-page .container.my-4.text-center > p.text-muted.mb-5 {
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding: 0 12px;
 }
-.carousel-left-caption-wrapper h3 {
-    margin: 0;
-}
-.caption-style {
-    font-family: "Baskervville SC", serif;
-    font-size: clamp(18px, 4vw, 48px);
-    text-decoration: underline;
-    text-underline-offset: 15px;
-    text-decoration-thickness: 5px;
-    transform: translateY(-15px);
-}
-p.caption_description {
-    font-size: clamp(12px, 2.8vw, 24px);
-    line-height: 1.4;
-}
+
 .main-caption {
-    font-family: "Baskervville SC", serif;
     font-size: 36px;
 }
 
-/* Misc content */
+/* ==========================================
+   MISC CONTENT
+========================================== */
+
 .content-section {
     padding: 10px 0;
     background: linear-gradient(to bottom, #f8fbf9, #fff);
 }
+
 .contact-info h3 {
     font-size: 1.5rem;
     margin-bottom: 15px;
     color: #d4ff59;
 }
+
 .phone {
     font-weight: 600;
     font-size: 1.1rem;
 }
+
 .social-links {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
+
 .social-link {
     display: flex;
     align-items: center;
@@ -475,13 +519,16 @@ p.caption_description {
     text-decoration: none;
     transition: color 0.3s;
 }
+
 .social-link:hover {
     color: #d4ff59;
 }
+
 .social-link i {
     font-size: 1.2rem;
     width: 30px;
 }
+
 .copyright {
     text-align: center;
     padding-top: 20px;
@@ -491,7 +538,10 @@ p.caption_description {
     margin: 0 auto;
 }
 
-/* Cards */
+/* ==========================================
+   CARDS
+========================================== */
+
 .card {
     border-radius: 0 !important;
     transition:
@@ -500,16 +550,21 @@ p.caption_description {
     cursor: pointer;
     overflow: hidden;
 }
+
 .card:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
+
 .card img {
     border-radius: 0 !important;
     transition: transform 0.3s ease;
 }
 
-/* Footer strip */
+/* ==========================================
+   FOOTER STRIP
+========================================== */
+
 .solid-bg {
     background-color: #1e1e1e;
     color: white;
@@ -518,14 +573,17 @@ p.caption_description {
     border-radius: 0;
     box-shadow: none;
 }
+
 .solid-bg .ms-1 {
-    font-family: "Lato", Arial, sans-serif;
     font-weight: 600;
     font-size: 18px;
     word-wrap: break-word;
 }
 
-/* Google Maps responsive container */
+/* ==========================================
+   GOOGLE MAPS
+========================================== */
+
 .map-container {
     position: relative;
     width: 100%;
@@ -546,40 +604,54 @@ p.caption_description {
     border: 0;
 }
 
-/* Medium screens – small laptops */
+/* ==========================================
+   RESPONSIVE: MEDIUM SCREENS
+========================================== */
+
 @media (max-width: 1366px) {
     .carousel-caption h3 {
         font-size: clamp(14px, 2.4vw, 24px);
     }
+
     .carousel-left-caption-wrapper {
         max-width: 450px;
     }
 }
 
-/* Tablets / small devices */
+/* ==========================================
+   RESPONSIVE: TABLETS / SMALL DEVICES
+========================================== */
+
 @media (max-width: 992px) {
     .carousel-caption h3 {
         font-size: clamp(13px, 2.2vw, 22px);
     }
+
     .carousel-left-caption-wrapper {
         max-width: 400px;
         left: 1.5rem;
     }
 }
 
-/* Mobile */
+/* ==========================================
+   RESPONSIVE: MOBILE
+========================================== */
+
 @media (max-width: 768px) {
     .carousel-item {
         height: 70vh !important;
     }
+
     .carousel-caption {
         bottom: 10px !important;
         padding: 8px 12px !important;
         max-width: 90% !important;
     }
+
     .carousel-caption h3 {
         font-size: clamp(12px, 4vw, 18px) !important;
     }
+
     .carousel-left-caption-wrapper {
         position: absolute;
         bottom: 10px !important;
@@ -591,6 +663,7 @@ p.caption_description {
         height: auto !important;
         background: rgba(37, 99, 52, 0.7);
     }
+
     .caption-style {
         font-size: clamp(16px, 5vw, 22px) !important;
         text-underline-offset: 8px !important;
@@ -598,152 +671,18 @@ p.caption_description {
         transform: none !important;
         text-align: left;
     }
+
     p.caption_description {
         font-size: clamp(14px, 3.5vw, 18px) !important;
         margin-top: 0 !important;
         text-align: left;
         line-height: 1.5 !important;
     }
-}
 
-/* Tablet specific */
-@media (min-width: 577px) and (max-width: 768px) {
-    .carousel-item {
-        height: 60vh !important;
-    }
-    .carousel-left-caption-wrapper {
-        left: 1.5rem !important;
-        width: 60% !important;
-        max-width: 60% !important;
-    }
-    .caption-style {
-        font-size: clamp(18px, 4vw, 24px) !important;
-    }
-    p.caption_description {
-        font-size: clamp(14px, 2.8vw, 18px) !important;
-        line-height: 1.5 !important;
-    }
-}
-
-/* Small mobile */
-@media (max-width: 576px) {
-    .carousel-item {
-        height: 50vh !important;
-    }
-    .carousel-left-caption-wrapper {
-        left: 0.5rem !important;
-        width: 90% !important;
-        max-width: 90% !important;
-        padding: 0.6rem !important;
-        background: rgba(37, 99, 52, 0.8) !important;
-    }
-    .caption-style {
-        font-size: clamp(14px, 4vw, 18px) !important;
-        text-underline-offset: 5px !important;
-    }
-    p.caption_description {
-        font-size: clamp(12px, 3vw, 16px) !important;
-        line-height: 1.4 !important;
-    }
-}
-
-/* Extra small mobile */
-@media (max-width: 479px) {
-    .carousel-item {
-        height: 45vh !important;
-    }
-    .carousel-left-caption-wrapper {
-        left: 0.5rem !important;
-        right: 0.5rem !important;
-        width: calc(100% - 1rem) !important;
-        max-width: calc(100% - 1rem) !important;
-        padding: 0.5rem !important;
-        background: rgba(37, 99, 52, 0) !important;
-    }
-    .caption-style {
-        font-size: clamp(12px, 3.5vw, 16px) !important;
-        text-underline-offset: 4px !important;
-        text-decoration-thickness: 1.5px !important;
-    }
-    p.caption_description {
-        font-size: clamp(11px, 2.8vw, 14px) !important;
-        line-height: 1.4 !important;
-    }
-}
-
-/* Keep original styles for larger screens */
-@media (min-width: 769px) and (max-width: 992px) {
-    .brand-text {
-        font-size: 1.4rem;
-    }
-    .carousel-img {
-        height: 600px;
-    }
-    .carousel-caption h3 {
-        font-size: 24px;
-    }
-    .caption-style {
-        font-size: 36px;
-    }
-    .caption_description {
-        font-size: 16px;
-    }
-    .carousel-left-caption-wrapper {
-        left: 2rem !important;
-        padding-left: 2rem !important;
-        top: 110px !important;
-        height: 70% !important;
-    }
-}
-/* First slide title styling */
-.carousel-inner > .carousel-item:first-child > .carousel-caption {
-    position: absolute;
-    left: 50% !important;
-    bottom: 55px !important;
-    transform: translateX(-50%) !important;
-    width: 95% !important;
-    max-width: 1100px;
-    padding: 0 !important;
-    background: transparent !important;
-    border-radius: 0;
-    text-align: center;
-}
-
-.carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
-    margin: 0;
-    font-family: "Baskervville SC", serif;
-    font-size: clamp(40px, 5.2vw, 72px) !important;
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: 1px;
-    color: #fff;
-    text-transform: uppercase;
-    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.65);
-}
-
-/* WELCOME TO text */
-.first-slide-welcome {
-    position: absolute;
-    left: 50%;
-    bottom: 130px !important;
-    transform: translateX(-50%);
-    width: 90%;
-    z-index: 10;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    font-weight: 400;
-    letter-spacing: 1px;
-    color: #fff;
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.65);
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Mobile adjustments */
-@media (max-width: 768px) {
+    /* Carousel 1 */
     .carousel-inner > .carousel-item:first-child > .carousel-caption {
         bottom: 30px !important;
+        width: 95% !important;
     }
 
     .carousel-inner > .carousel-item:first-child > .carousel-caption h3 {
@@ -756,37 +695,8 @@ p.caption_description {
         font-size: 14px;
         letter-spacing: 1px;
     }
-}
-/* Carousel 2 and 3 title styling */
-.carousel-inner > .carousel-item:nth-child(2) > .carousel-caption,
-.carousel-inner > .carousel-item:nth-child(3) > .carousel-caption {
-    position: absolute;
-    left: 50% !important;
-    bottom: 55px !important;
-    transform: translateX(-50%) !important;
-    width: 95% !important;
-    max-width: 1100px;
-    padding: 0 !important;
-    background: transparent !important;
-    border-radius: 0;
-    text-align: center;
-}
 
-.carousel-inner > .carousel-item:nth-child(2) > .carousel-caption h3,
-.carousel-inner > .carousel-item:nth-child(3) > .carousel-caption h3 {
-    margin: 0;
-    font-family: "Baskervville SC", serif;
-    font-size: clamp(34px, 4.5vw, 62px) !important;
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: 1px;
-    color: #fff;
-    text-transform: uppercase;
-    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.65);
-}
-
-/* Mobile adjustments */
-@media (max-width: 768px) {
+    /* Carousel 2 and 3 */
     .carousel-inner > .carousel-item:nth-child(2) > .carousel-caption,
     .carousel-inner > .carousel-item:nth-child(3) > .carousel-caption {
         bottom: 30px !important;
@@ -797,50 +707,8 @@ p.caption_description {
         font-size: clamp(25px, 6vw, 36px) !important;
         letter-spacing: 0;
     }
-}
-/* ==========================================
-   HOMEPAGE TOP CAPTION, HEADLINE & SUBHEADLINE
-========================================== */
 
-/* Top caption */
-.home-page .top_caption {
-    padding-top: clamp(25px, 3vw, 45px) !important;
-    padding-left: 12px;
-    padding-right: 12px;
-}
-
-.home-page .top-title {
-    font-size: clamp(15px, 1.4vw, 20px) !important;
-    letter-spacing: clamp(3px, 0.55vw, 8px);
-    line-height: 1.3;
-    white-space: nowrap;
-}
-
-.home-page .top-title::before,
-.home-page .top-title::after {
-    flex: 0 1 clamp(35px, 10vw, 180px);
-    width: clamp(35px, 10vw, 180px);
-    margin: 0 clamp(10px, 2vw, 32px);
-}
-
-/* Main headline */
-.home-page .headline {
-    font-size: clamp(32px, 4vw, 56px);
-    line-height: 1.2;
-    margin-bottom: 15px !important;
-}
-
-/* Subheadline */
-.home-page .container.my-4.text-center > p.text-muted.mb-5 {
-    font-size: clamp(16px, 1.35vw, 19px);
-    line-height: 1.6;
-    max-width: 900px;
-    margin: 0 auto 40px;
-    padding: 0 12px;
-}
-
-/* Mobile adjustments */
-@media (max-width: 768px) {
+    /* Top caption */
     .home-page .top_caption {
         padding-top: 25px !important;
     }
@@ -858,24 +726,186 @@ p.caption_description {
         border-bottom-width: 1.5px;
     }
 
+    /* Headline */
     .home-page .headline {
         font-size: clamp(24px, 6vw, 36px);
         line-height: 1.2;
         margin-bottom: 12px !important;
     }
 
+    /* Subheadline */
     .home-page .container.my-4.text-center > p.text-muted.mb-5 {
         font-size: clamp(14px, 3.6vw, 16px);
         line-height: 1.5;
         margin-bottom: 30px !important;
     }
-}
-/* Google Maps - Mobile responsiveness */
-@media (max-width: 768px) {
+
+    /* Google Maps */
     .map-container {
         width: 100vw;
         max-width: 100vw;
         height: 450px;
         margin-left: calc(50% - 50vw);
     }
+}
+
+/* ==========================================
+   RESPONSIVE: TABLET SPECIFIC
+========================================== */
+
+@media (min-width: 577px) and (max-width: 768px) {
+    .carousel-item {
+        height: 60vh !important;
+    }
+
+    .carousel-left-caption-wrapper {
+        left: 1.5rem !important;
+        width: 60% !important;
+        max-width: 60% !important;
+    }
+
+    .caption-style {
+        font-size: clamp(18px, 4vw, 24px) !important;
+    }
+
+    p.caption_description {
+        font-size: clamp(14px, 2.8vw, 18px) !important;
+        line-height: 1.5 !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE: SMALL MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+    .carousel-item {
+        height: 50vh !important;
+    }
+
+    .carousel-left-caption-wrapper {
+        left: 0.5rem !important;
+        width: 90% !important;
+        max-width: 90% !important;
+        padding: 0.6rem !important;
+        background: rgba(37, 99, 52, 0.8) !important;
+    }
+
+    .caption-style {
+        font-size: clamp(14px, 4vw, 18px) !important;
+        text-underline-offset: 5px !important;
+    }
+
+    p.caption_description {
+        font-size: clamp(12px, 3vw, 16px) !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE: EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 479px) {
+    .carousel-item {
+        height: 45vh !important;
+    }
+
+    .carousel-left-caption-wrapper {
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        width: calc(100% - 1rem) !important;
+        max-width: calc(100% - 1rem) !important;
+        padding: 0.5rem !important;
+        background: rgba(37, 99, 52, 0) !important;
+    }
+
+    .caption-style {
+        font-size: clamp(12px, 3.5vw, 16px) !important;
+        text-underline-offset: 4px !important;
+        text-decoration-thickness: 1.5px !important;
+    }
+
+    p.caption_description {
+        font-size: clamp(11px, 2.8vw, 14px) !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE: LARGER TABLETS
+========================================== */
+
+@media (min-width: 769px) and (max-width: 992px) {
+    .brand-text {
+        font-size: 1.4rem;
+    }
+
+    .carousel-img {
+        height: 600px;
+    }
+
+    .carousel-caption h3 {
+        font-size: 24px;
+    }
+
+    .caption-style {
+        font-size: 36px;
+    }
+
+    .caption_description {
+        font-size: 16px;
+    }
+
+    .carousel-left-caption-wrapper {
+        left: 2rem !important;
+        padding-left: 2rem !important;
+        top: 110px !important;
+        height: 70% !important;
+    }
+}
+
+/* ==========================================
+   TYPOGRAPHY STANDARDIZATION
+========================================== */
+
+/* 1. Baskervville SC: headings and titles */
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.home-page h4,
+.home-page h5,
+.home-page .top-title,
+.home-page .headline,
+.home-page .carousel-caption h3,
+.home-page .carousel-left-caption-wrapper h3,
+.home-page .caption-style,
+.home-page .main-caption,
+.home-page .section-title,
+.home-page .board-title,
+.home-page .gallery-title,
+.home-page .card-title,
+.home-page .contact-info h3 {
+    font-family: "Baskervville SC", serif;
+}
+
+/* 2. Lato: paragraphs and supporting text */
+.home-page p,
+.home-page li,
+.home-page .first-slide-welcome,
+.home-page .caption_description,
+.home-page .phone,
+.home-page .social-link,
+.home-page .copyright,
+.home-page .solid-bg .ms-1,
+.home-page .value-copy {
+    font-family: "Lato", sans-serif;
+}
+
+/* 3. Segoe UI: general interface elements */
+.home-page button,
+.home-page input,
+.home-page select,
+.home-page textarea {
+    font-family: "Segoe UI", sans-serif;
 }

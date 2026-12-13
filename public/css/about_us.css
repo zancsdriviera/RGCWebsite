@@ -1,3 +1,7 @@
+/* ==========================================
+   GENERAL PAGE STYLING
+========================================== */
+
 html,
 body {
     overflow-x: hidden;
@@ -6,10 +10,53 @@ body {
 body {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
+
+/* ==========================================
+   TYPOGRAPHY STANDARDIZATION
+========================================== */
+
+/* 1. BASKERVILLE SC — HEADINGS AND TITLES */
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page h4,
+.about-page h5,
+.about-page h6,
+.about-page .top-title,
+.about-page .bigCaption,
+.about-page .txtSwing,
+.about-page .caption-style,
+.about-page .section-title,
+.about-page .board-title,
+.about-page .gallery-title,
+.about-page .card-title,
+.about-page .bottom_card h5 {
+    font-family: "Baskervville SC", Georgia, serif;
+}
+
+/* 2. LATO — PARAGRAPHS AND DESCRIPTIONS */
+.about-page p,
+.about-page li,
+.about-page .value-copy {
+    font-family: "Lato", Arial, sans-serif;
+}
+
+/* 3. SEGOE UI — GENERAL INTERFACE ELEMENTS */
+.about-page,
+.about-page button,
+.about-page input,
+.about-page select,
+.about-page textarea {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ==========================================
+   CLUB HISTORY
+========================================== */
+
 .profile_container {
     background-color: #b9c19f;
     width: 100%;
-    /* optional visual tweaks */
     padding-top: 2rem;
     padding-bottom: 2rem;
 }
@@ -20,7 +67,6 @@ body {
     background-color: #b9c19f;
 }
 
-/*club history*/
 .con1_p1 {
     text-align: justify;
 }
@@ -28,7 +74,6 @@ body {
 .profile_container1 {
     background-color: #202123;
     width: 100%;
-    /* optional visual tweaks */
     padding-top: 2rem;
     padding-bottom: 1px;
 }
@@ -36,24 +81,22 @@ body {
 .con2_p1 {
     color: #ffffff;
     width: 100%;
-    /* optional visual tweaks */
     padding-top: 2rem;
     padding-bottom: 2rem;
     text-align: center;
 }
 
-/* if you want more contrast between bg and content, add inner spacing */
 .profile_container .container {
     padding-top: 1rem;
     padding-bottom: 1rem;
 }
+
 .top_caption .mb-3 {
     text-decoration: underline;
-    font-family: "Anton", Arial, sans-serif;
     font-size: 3rem;
 }
+
 .profile_container .mb-3 {
-    font-family: "Lato", Arial, sans-serif;
     font-weight: bolder;
     text-decoration: underline;
     text-decoration-thickness: 5px;
@@ -61,13 +104,112 @@ body {
     font-size: 50px;
     color: #5e6d48;
 }
+
+/* ==========================================
+   MISSION AND VISION
+========================================== */
+
 .mission_txt {
     text-align: left !important;
 }
+
 .txtSwing {
     text-decoration: underline;
     margin-bottom: 20px !important;
 }
+
+.MV_caption h2 {
+    font-weight: 700 !important;
+    font-size: 50px;
+    color: #5e6d48;
+}
+
+.MV_caption p {
+    color: black;
+    font-size: 1.2rem !important;
+}
+
+.vision_container .MV_caption p {
+    font-size: 1.1rem !important;
+}
+
+.mission_container,
+.vision_container {
+    min-height: 500px;
+}
+
+.mission_container,
+.vision_container p {
+    font-size: 20px !important;
+    color: black;
+}
+
+.mission_container img,
+.vision_container img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.mission_container .row,
+.vision_container .row {
+    display: flex;
+    align-items: stretch;
+}
+
+.mission_content,
+.vision_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Full-bleed layout */
+.full-bleed-mission-vision {
+    margin: 0;
+    padding: 0;
+}
+
+.container-fluid.p-0.m-0 {
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================
+   PAGE TITLES AND BANNERS
+========================================== */
+
+.top_caption {
+    padding-top: 50px !important;
+}
+
+.top-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px !important;
+    letter-spacing: 10px;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 20px !important;
+}
+
+.top-title::before,
+.top-title::after {
+    content: "";
+    width: 200px;
+    border-bottom: 2px solid #ffffff;
+    margin: 0 50px;
+}
+
+.bigCaption {
+    font-size: 45px !important;
+    letter-spacing: 10px;
+    text-align: center;
+    color: #ffffff;
+}
+
 .custom-bg {
     background:
         linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
@@ -77,7 +219,6 @@ body {
     background-repeat: no-repeat;
     height: 40vh;
     width: 100%;
-    font-family: "Anton", Arial, sans-serif;
     font-size: 64px;
     letter-spacing: 10px;
     display: flex;
@@ -87,129 +228,48 @@ body {
     text-align: center;
     gap: 10px;
 }
+
 .custom-bg h1 {
-    font-family: "Anton", Arial, sans-serif;
-    font-family: "Anton", Arial, sans-serif;
     font-size: 62px;
 }
 
-.MV_caption h2 {
-    font-family: "Lato", Arial, sans-serif;
-    font-weight: 700 !important;
-    font-size: 50px;
-    color: #5e6d48;
-}
-.MV_caption p {
-    color: black;
-    font-family: "Lato", Arial, sans-serif;
-    font-size: 1.2rem !important;
-}
-.vision_container .MV_caption p {
-    font-family: "Lato", Arial, sans-serif;
-    font-size: 1.1rem !important;
-}
+/* ==========================================
+   IMAGES AND ROWS
+========================================== */
 
-.mission_container,
-.vision_container {
-    min-height: 500px; /* allow sections to expand if needed */
-}
-.mission_container,
-.vision_container p {
-    font-family: "Lato", Arial, sans-serif;
-    font-size: 20px !important;
-    color: black;
-}
-.mission_container img,
-.vision_container img {
-    width: 100%;
-    height: auto; /* scales naturally */
-    object-fit: cover; /* keeps aspect ratio */
-}
-
-.mission_container .row,
-.vision_container .row {
-    display: flex;
-    align-items: stretch; /* keep both columns equal height */
-}
-
-.mission_content,
-.vision_content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* center text vertically */
-    padding: 2rem;
-}
-/* make images behave and remove default margins that can create gaps */
-.full-bleed-mission-vision {
-    margin: 0;
-    padding: 0;
-}
-.container-fluid.p-0.m-0 {
-    margin: 0;
-    padding: 0;
-}
-.top_caption {
-    padding-top: 50px !important;
-}
-.top-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Baskervville SC", serif;
-    font-size: 20px !important;
-    letter-spacing: 10px;
-    text-align: center;
-    color: #ffffff;
-    margin-bottom: 20px !important;
-}
-.top-title::before,
-.top-title::after {
-    content: "";
-    width: 200px;
-    border-bottom: 2px solid #ffffff;
-    margin: 0 50px;
-}
-.bigCaption {
-    font-family: "Times New Roman", Times, serif !important;
-    font-size: 45px !important;
-    letter-spacing: 10px;
-    text-align: center;
-    color: #ffffff;
-}
-
-/* remove gutters & ensure rows are flush */
 .row.g-0 {
     margin: 0;
 }
 
-/* force images into flow, cover and occupy column height */
 .cover-img {
-    display: block; /* remove inline gap */
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
+
+/* ==========================================
+   BOARD AND OFFICERS
+========================================== */
+
 .card-body {
     background-color: #3d404c;
 }
 
 .card-title {
-    font-family: "Anton", Arial, sans-serif;
     font-size: 28px !important;
 }
+
 .card-text {
-    font-family: "Lato", Arial, sans-serif;
     font-size: 18px !important;
 }
 
 .board_caption .mb-4 {
-    font-family: "Times New Roman", Times, serif;
     font-size: 32px !important;
     color: #555;
 }
 
 .bottom_card h5 {
-    font-family: "Lato", Arial, sans-serif;
     font-size: 32px !important;
     color: #555;
     font-weight: bolder;
@@ -221,91 +281,102 @@ body {
     padding-bottom: 50px !important;
     height: auto;
 }
+
 .bottom_card .card-text {
-    font-family: "Lato", Arial, sans-serif;
     font-size: 1.1rem !important;
     color: white;
     font-weight: lighter;
     padding-left: 30px !important;
     padding-right: 30px !important;
 }
-.section-title {
+
+/* Section titles */
+.section-title,
+.board-title,
+.gallery-title {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: "Anton", Arial, sans-serif;
-    font-size: 48px !important;
     text-align: center;
+}
+
+.section-title {
+    font-size: 48px !important;
     color: #3d404c;
 }
 
 .section-title::before,
 .section-title::after {
     content: "";
-    width: 200px; /* control line length */
+    width: 200px;
     border-bottom: 2px solid #3d404c;
-    margin: 0 50px; /* spacing from text */
+    margin: 0 50px;
 }
 
 .board-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Anton", Arial, sans-serif;
     font-size: 48px !important;
-    text-align: center;
     color: #3d404c;
 }
 
 .board-title::before,
 .board-title::after {
     content: "";
-    width: 200px; /* control line length */
+    width: 200px;
     border-bottom: 2px solid #3d404c;
-    margin: 0 50px; /* spacing from text */
+    margin: 0 50px;
 }
 
 .gallery-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Anton", Arial, sans-serif;
     font-size: 48px !important;
-    text-align: center;
     color: #107039;
 }
 
 .gallery-title::before,
 .gallery-title::after {
     content: "";
-    width: 200px; /* control line length */
+    width: 200px;
     border-bottom: 2px solid #107039;
-    margin: 0 50px; /* spacing from text */
+    margin: 0 50px;
 }
+
+/* ==========================================
+   FACILITIES
+========================================== */
 
 .bot_container {
     background-color: #202123;
 }
 
-/* Optional: style bullets */
 .bot_container li {
     list-style-type: disc;
     padding-left: 20px;
     font-size: 1.1rem !important;
-    font-family: "Lato", Arial, sans-serif;
     color: white;
 }
+
 .bot_container .caption_txt {
     color: white;
-    font-family: "Lato", Arial, sans-serif;
     font-size: 36px !important;
     font-weight: bolder;
 }
-.gallery_container {
-    max-width: 1400px; /* wider container so images scale up */
-    margin: 0 auto; /* center it */
-    padding: 0 15px; /* keep a little side gap */
+
+.facility-bullets li {
+    list-style-type: disc;
+    padding-left: 20px;
+    font-size: 1.2rem !important;
+    color: #fff;
 }
+
+.gallery_container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ==========================================
+   HISTORY DESCRIPTION
+========================================== */
+
 .shadow-hr {
     border: none;
     height: 3px;
@@ -314,6 +385,7 @@ body {
     margin-top: 2rem;
     margin-bottom: 0;
 }
+
 .profile_container2 {
     margin: -50px 0 0 0;
     background-color: #1e1e1e;
@@ -330,25 +402,26 @@ body {
     float: right;
     margin-left: 30px;
     margin-bottom: 15px;
-    width: 550px; /* adjust as needed */
+    width: 550px;
     border: 4px solid #fff;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
 }
 
 .con3_p1 {
     margin-bottom: 1rem;
-    font-family: "Lato", Arial, sans-serif;
     font-size: 20px !important;
 }
 
-/* Values list (pale green bars with icon + title + description) */
+/* ==========================================
+   VALUES / CORE PRINCIPLES
+========================================== */
+
 :root {
-    --values-bg: #cfd9bf; /* pale-green box color — tweak as needed */
-    --values-gap: 28px; /* vertical gap between rows */
-    --values-maxwidth: 1100px; /* center band width */
+    --values-bg: #cfd9bf;
+    --values-gap: 28px;
+    --values-maxwidth: 1100px;
 }
 
-/* container that centers the band and limits width */
 .values-container {
     max-width: var(--values-maxwidth);
     margin-left: auto;
@@ -357,46 +430,41 @@ body {
     padding-right: 1rem;
 }
 
-/* remove default ul spacing */
 .values-list {
     margin: 0;
     padding: 0;
 }
 
-/* each band */
 .value-item {
     background: var(--values-bg);
     padding: 18px 24px;
     margin-bottom: var(--values-gap);
     align-items: center;
     gap: 16px;
-    display: flex; /* already via bootstrap, but explicit here */
+    display: flex;
     box-shadow: none;
 }
 
-/* icon */
 .value-icon {
     width: 44px;
     height: 44px;
-    flex: 0 0 44px; /* fixed icon column */
+    flex: 0 0 44px;
     display: block;
     object-fit: contain;
 }
 
-/* text block beside icon */
 .value-copy {
-    display: inline; /* keep title + description on same line */
+    display: inline;
     line-height: 1.35;
-    color: #122; /* dark text (tweak for contrast) */
-    font-family: "Lato", Arial, sans-serif;
+    color: #122;
     font-size: 1rem;
+    word-break: break-word;
 }
 
-/* title (bold) and description inline */
 .value-title {
     font-weight: 800;
     margin-right: 10px;
-    color: #202123; /* darker green for title if you want */
+    color: #202123;
 }
 
 .value-desc {
@@ -404,35 +472,10 @@ body {
     color: #202123;
 }
 
-/* make long descriptions wrap nicely */
-.value-copy {
-    word-break: break-word;
-}
-.facility-bullets li {
-    list-style-type: disc;
-    padding-left: 20px;
-    font-size: 1.2rem !important;
-    font-family: "Lato", Arial, sans-serif;
-    color: #fff;
-}
+/* ==========================================
+   RESPONSIVE: FLOATING IMAGE
+========================================== */
 
-/* Responsive: reduce padding and icon on small screens */
-@media (max-width: 767.98px) {
-    .value-item {
-        padding: 14px 16px;
-        gap: 12px;
-    }
-    .value-icon {
-        width: 36px;
-        height: 36px;
-        flex: 0 0 36px;
-    }
-    .value-copy {
-        font-size: 0.95rem;
-    }
-}
-
-/* Responsive */
 @media (max-width: 991px) {
     .floating-img {
         float: none;
@@ -442,110 +485,135 @@ body {
     }
 }
 
-/* Tablets: 577px–768px */
+/* ==========================================
+   RESPONSIVE: TABLETS
+========================================== */
+
 @media (min-width: 577px) and (max-width: 768px) {
     .bg1 {
         height: 100px;
     }
+
     .top_caption .mb-3 {
         margin: 8px 0 0 0;
         font-size: 2rem;
     }
+
     .MV_caption h2 {
         font-size: 40px;
     }
+
     p,
     ul {
         font-size: 1rem;
     }
+
     .card-title {
         font-size: 1.3rem;
     }
+
     .card-text {
         font-size: 1rem;
     }
+
     .vision_container p {
         font-size: 1rem;
     }
+
     .vision_container .mb-3,
     .mission_container .mb-3,
     .profile_container .mb-3 {
         font-size: 40px;
     }
+
     .card-body.card_custom h5 {
         font-size: 1rem;
     }
 }
 
-/* Large phones: 480px–576px */
+/* ==========================================
+   RESPONSIVE: LARGE PHONES
+========================================== */
+
 @media (min-width: 480px) and (max-width: 576px) {
     .bg1 {
         height: 100px;
     }
+
     .top_caption .mb-3 {
         margin: 5px 0 0 0;
         font-size: 1.5rem;
     }
+
     .MV_caption h2 {
         font-size: 20px;
     }
+
     h2 {
         font-size: 1.6rem;
     }
+
     p,
     ul {
         font-size: 1rem;
     }
+
     .vision_container p {
         font-size: 0.8rem;
     }
+
     .top_caption .mb-3 {
         font-size: 1.5rem;
     }
+
     .vision_container .mb-3,
     .mission_container .mb-3,
     .profile_container .mb-3 {
         font-size: 1.8rem;
     }
+
     .card-title,
     .bottom_card h5 {
         font-size: 26px !important;
     }
+
     .card-text,
     .bottom_card .card-text {
         font-size: 18px !important;
     }
 
     .card {
-        max-width: 90%; /* make them narrower */
-        margin: 0 auto; /* center align */
+        max-width: 90%;
+        margin: 0 auto;
     }
 
     .card img {
-        height: auto; /* keep image proportion */
+        height: auto;
     }
 
     .card-body {
-        padding: 0.75rem; /* reduce padding inside */
+        padding: 0.75rem;
     }
 
     .custom-bg {
-        height: 300px; /* reduce banner height */
-        font-size: 38px; /* smaller text */
-        letter-spacing: 4px; /* less spacing */
+        height: 300px;
+        font-size: 38px;
+        letter-spacing: 4px;
     }
 
     .custom-bg h1 {
-        font-size: 2rem; /* fine-tune the heading itself */
+        font-size: 2rem;
     }
 }
 
-/* Small phones: ≤ 479px */
+/* ==========================================
+   RESPONSIVE: SMALL PHONES
+========================================== */
+
 @media (max-width: 479px) {
     .profile_container1 {
         background-color: #202123;
         width: 100%;
-        /* optional visual tweaks */
         padding-top: 2rem;
         padding-bottom: 1px;
     }
@@ -557,20 +625,25 @@ body {
     .bg1 {
         height: 100px;
     }
+
     .top_caption .mb-3 {
         margin: 5px 0 0 0;
         font-size: 1.5rem;
     }
+
     h2 {
         font-size: 1.4rem;
     }
+
     p,
     ul {
-        font-size: 0.9 rem;
+        font-size: 0.9rem;
     }
+
     .vision_container p {
         font-size: 0.7rem;
     }
+
     .vision_container .mb-3,
     .mission_container .mb-3,
     .profile_container .mb-3 {
@@ -578,35 +651,45 @@ body {
         text-align: center;
         text-decoration-thickness: 3px;
     }
+
     .card-body.card_custom h5 {
         font-size: 0.75rem;
     }
+
     .MV_caption .mb-3 {
         font-size: 1.6rem !important;
     }
+
     .MV_caption p {
         font-size: 1rem !important;
     }
+
     .MV_caption ul {
         font-size: 1rem !important;
     }
+
     .MV_caption h2,
     .txtSwing {
         font-size: 2rem !important;
         padding-bottom: 10px !important;
     }
+
     .clubTxt {
         font-size: 3rem !important;
     }
+
     .section-title {
         font-size: 2.4rem !important;
     }
+
     .board_caption .mb-4 {
         font-size: 1.5rem !important;
     }
+
     .bot_container .caption_txt {
         font-size: 1.2rem !important;
     }
+
     .bot_container ul {
         font-size: 1rem !important;
     }
@@ -615,49 +698,58 @@ body {
     .bottom_card h5 {
         font-size: 24px !important;
     }
+
     .card-text,
     .bottom_card .card-text {
         font-size: 1rem !important;
     }
 
     .card {
-        max-width: 80%; /* make them narrower */
-        margin: 0 auto; /* center align */
+        max-width: 80%;
+        margin: 0 auto;
     }
 
     .card img {
-        height: auto; /* keep image proportion */
+        height: auto;
     }
 
     .card-body {
-        padding: 0.75rem; /* reduce padding inside */
+        padding: 0.75rem;
     }
 
     .custom-bg {
-        height: 250px; /* reduce banner height */
-        font-size: 36px; /* smaller text */
-        letter-spacing: 4px; /* less spacing */
+        height: 250px;
+        font-size: 36px;
+        letter-spacing: 4px;
     }
 
     .custom-bg h1 {
-        font-size: 1.8rem; /* fine-tune the heading itself */
+        font-size: 1.8rem;
     }
+
     .board_caption h2 {
         font-size: 2rem !important;
     }
+
     .con3_p1,
     .con2_p1,
     .con1_p1 {
         font-size: 1rem !important;
     }
+
     .bigCaption {
         font-size: 2.5rem !important;
     }
+
     .facility-bullets li {
         font-size: 1rem !important;
     }
 }
-/* Transparent header over About Us banner */
+
+/* ==========================================
+   TRANSPARENT HEADER OVER ABOUT US BANNER
+========================================== */
+
 .about-page .M1_navbar:not(.sticky) {
     position: absolute;
     top: 0;
@@ -666,4 +758,59 @@ body {
     width: 100%;
     z-index: 1000;
     background: transparent;
+}
+/* ABOUT US banner spacing correction */
+.about-page .top_caption {
+    padding-top: 0 !important;
+}
+
+/* Preserve the taller banner */
+.about-page .custom-bg {
+    height: 50vh;
+    min-height: 380px;
+}
+
+/* Keep banner headings slightly lower */
+.about-page .custom-bg > .top-title,
+.about-page .custom-bg > .bigCaption {
+    position: relative;
+    top: 20px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .about-page .custom-bg {
+        height: 42vh;
+        min-height: 300px;
+    }
+
+    .about-page .custom-bg > .top-title,
+    .about-page .custom-bg > .bigCaption {
+        top: 12px;
+    }
+}
+/* ABOUT US banner - mobile typography and positioning */
+@media (max-width: 768px) {
+    /* PLAYING THE COURSE */
+    .about-page .custom-bg > .top-title {
+        top: 25px;
+        font-size: clamp(18px, 4vw, 21px) !important;
+        letter-spacing: 4px;
+    }
+
+    /* Decorative lines */
+    .about-page .custom-bg > .top-title::before,
+    .about-page .custom-bg > .top-title::after {
+        width: clamp(25px, 8vw, 50px);
+        flex: 0 1 clamp(25px, 8vw, 50px);
+        margin: 0 10px;
+    }
+
+    /* Main banner title */
+    .about-page .custom-bg > .bigCaption {
+        top: 25px;
+        font-size: clamp(30px, 9vw, 40px) !important;
+        letter-spacing: 1px;
+        line-height: 1.2;
+    }
 }
