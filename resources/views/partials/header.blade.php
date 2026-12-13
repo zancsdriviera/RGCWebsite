@@ -272,7 +272,7 @@
                             </button>
 
                             <div class="collapse mobile-submenu {{ $isParentActive ? 'show' : '' }}"
-                                id="mobileSubmenu{{ $parent->id }}">
+                                id="mobileSubmenu{{ $parent->id }}" data-bs-parent="#mobileSidebarNav">
 
                                 @foreach ($childrenByCategory as $category => $categoryChildren)
                                     @if ($category)
@@ -312,8 +312,17 @@
                         </a>
                     </li>
                 @endif
-
             </ul>
+            <!-- Mobile Sidebar Language Selector -->
+            <div class="mobile-sidebar-language d-lg-none">
+                <label for="mobile-lang-select">Language</label>
+
+                <select id="mobile-lang-select" class="lang-select form-select form-select-sm">
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                </select>
+            </div>
         </div>
         <!-- Mobile Sidebar Background Overlay -->
         <button class="mobile-sidebar-overlay" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"

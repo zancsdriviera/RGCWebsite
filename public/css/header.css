@@ -761,4 +761,26 @@
         margin-bottom: 6px;
         padding-left: 14px;
     }
+    /* Mobile Sidebar Language Selector */
+    .mobile-sidebar-language {
+        padding: 18px 20px 24px;
+        margin-top: 8px;
+        border-top: 1px solid #dddddd;
+    }
+
+    .mobile-sidebar-language label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333333;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .mobile-sidebar-language select {
+        width: 100%;
+        min-height: 38px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
 }

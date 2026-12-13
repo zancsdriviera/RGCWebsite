@@ -64,9 +64,9 @@
     <div id="google_translate_element" style="display:none;"></div>
     {{-- Header --}}
     @include('partials.header')
-    <!-- Floating Language Selector -->
-    <div id="language-switcher" class="lang-box">
-        <select id="lang-select" class="form-select form-select-sm">
+    <!-- Desktop Floating Language Selector -->
+    <div id="language-switcher" class="lang-box d-none d-lg-block">
+        <select id="lang-select" class="lang-select form-select form-select-sm">
             <option value="en">English</option>
             <option value="ja">日本語</option>
             <option value="ko">한국어</option>
@@ -111,8 +111,10 @@
             }
         }
 
-        document.getElementById("lang-select").addEventListener("change", function() {
-            changeLanguage(this.value);
+        document.querySelectorAll(".lang-select").forEach(function(select) {
+            select.addEventListener("change", function() {
+                changeLanguage(this.value);
+            });
         });
     </script>
 
