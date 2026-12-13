@@ -525,14 +525,24 @@ p.caption_description {
     word-wrap: break-word;
 }
 
-/* Map */
+/* Google Maps responsive container */
 .map-container {
+    position: relative;
     width: 100%;
+    max-width: 100%;
     height: 450px;
+    overflow: hidden;
+    box-sizing: border-box;
 }
+
 .map-container iframe {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
     border: 0;
 }
 
@@ -786,5 +796,86 @@ p.caption_description {
     .carousel-inner > .carousel-item:nth-child(3) > .carousel-caption h3 {
         font-size: clamp(25px, 6vw, 36px) !important;
         letter-spacing: 0;
+    }
+}
+/* ==========================================
+   HOMEPAGE TOP CAPTION, HEADLINE & SUBHEADLINE
+========================================== */
+
+/* Top caption */
+.home-page .top_caption {
+    padding-top: clamp(25px, 3vw, 45px) !important;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.home-page .top-title {
+    font-size: clamp(15px, 1.4vw, 20px) !important;
+    letter-spacing: clamp(3px, 0.55vw, 8px);
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.home-page .top-title::before,
+.home-page .top-title::after {
+    flex: 0 1 clamp(35px, 10vw, 180px);
+    width: clamp(35px, 10vw, 180px);
+    margin: 0 clamp(10px, 2vw, 32px);
+}
+
+/* Main headline */
+.home-page .headline {
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.2;
+    margin-bottom: 15px !important;
+}
+
+/* Subheadline */
+.home-page .container.my-4.text-center > p.text-muted.mb-5 {
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding: 0 12px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .home-page .top_caption {
+        padding-top: 25px !important;
+    }
+
+    .home-page .top-title {
+        font-size: clamp(12px, 3.2vw, 16px) !important;
+        letter-spacing: 2px;
+    }
+
+    .home-page .top-title::before,
+    .home-page .top-title::after {
+        flex: 0 1 clamp(18px, 7vw, 45px);
+        width: clamp(18px, 7vw, 45px);
+        margin: 0 8px;
+        border-bottom-width: 1.5px;
+    }
+
+    .home-page .headline {
+        font-size: clamp(24px, 6vw, 36px);
+        line-height: 1.2;
+        margin-bottom: 12px !important;
+    }
+
+    .home-page .container.my-4.text-center > p.text-muted.mb-5 {
+        font-size: clamp(14px, 3.6vw, 16px);
+        line-height: 1.5;
+        margin-bottom: 30px !important;
+    }
+}
+/* Google Maps - Mobile responsiveness */
+@media (max-width: 768px) {
+    .map-container {
+        width: 100vw;
+        max-width: 100vw;
+        height: 450px;
+        margin-left: calc(50% - 50vw);
     }
 }
