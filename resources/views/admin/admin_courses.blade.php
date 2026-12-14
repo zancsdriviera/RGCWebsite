@@ -137,7 +137,10 @@
                                 <label>Parent Main Image</label>
                                 @if ($course->langer_Mimage)
                                     <div class="parent-image-container mb-2">
-                                        <img src="{{ asset('storage/' . $course->langer_Mimage) }}" alt="Parent image">
+                                        <img src="{{ \Illuminate\Support\Str::startsWith($course->langer_Mimage, ['http://', 'https://'])
+                                            ? $course->langer_Mimage
+                                            : asset('storage/' . $course->langer_Mimage) }}"
+                                            alt="Parent image">
                                     </div>
                                 @endif
                                 <input type="file" name="langer_Mimage" class="form-control mb-3" accept="image/*"
@@ -355,7 +358,10 @@
                                 <label>Parent Main Image</label>
                                 @if ($course->couples_Mimage)
                                     <div class="parent-image-container mb-2">
-                                        <img src="{{ asset('storage/' . $course->couples_Mimage) }}" alt="Parent image">
+                                        <img src="{{ \Illuminate\Support\Str::startsWith($course->couples_Mimage, ['http://', 'https://'])
+                                            ? $course->couples_Mimage
+                                            : asset('storage/' . $course->couples_Mimage) }}"
+                                            alt="Parent image">
                                     </div>
                                 @endif
                                 <input type="file" name="couples_Mimage" class="form-control mb-3" accept="image/*"

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Course;
 use Illuminate\Support\Facades\Storage;
+use App\Services\ImageKitService;
+use Illuminate\Support\Str;
 
 class AdminCoursesController extends Controller
 {
@@ -86,11 +88,21 @@ class AdminCoursesController extends Controller
         ];
 
         if ($request->hasFile('langer_Mimage')) {
-            $courseData['langer_Mimage'] = $request->file('langer_Mimage')->store('images/courses', 'public');
+            $uploadedImage = app(ImageKitService::class)->upload(
+                $request->file('langer_Mimage'),
+                'courses/main_card_image'
+            );
+
+            $courseData['langer_Mimage'] = $uploadedImage['url'];
         }
 
         if ($request->hasFile('couples_Mimage')) {
-            $courseData['couples_Mimage'] = $request->file('couples_Mimage')->store('images/courses', 'public');
+            $uploadedImage = app(ImageKitService::class)->upload(
+                $request->file('couples_Mimage'),
+                'courses/main_card_image'
+            );
+
+            $courseData['couples_Mimage'] = $uploadedImage['url'];
         }
 
         Course::create($courseData);
@@ -154,10 +166,25 @@ class AdminCoursesController extends Controller
     private function updateImage($course, $request, $field)
     {
         if ($request->hasFile($field)) {
-            if ($course->$field && Storage::disk('public')->exists($course->$field)) {
-                Storage::disk('public')->delete($course->$field);
+            $oldImage = $course->$field;
+
+            // Delete old image only if it is stored locally
+            if (
+                $oldImage &&
+                !Str::startsWith($oldImage, ['http://', 'https://']) &&
+                Storage::disk('public')->exists($oldImage)
+            ) {
+                Storage::disk('public')->delete($oldImage);
             }
-            $course->$field = $request->file($field)->store('images/courses', 'public');
+
+            // Upload replacement image to ImageKit
+            $uploadedImage = app(ImageKitService::class)->upload(
+                $request->file($field),
+                'courses/main_card_image'
+            );
+
+            $course->$field = $uploadedImage['url'];
+            $course->save();
         }
     }
 

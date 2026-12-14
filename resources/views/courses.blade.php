@@ -21,8 +21,10 @@
                     <div class="col-md-6">
                         <div class="card pb-3 shadow-lg border-0 h-100 text-center d-flex flex-column align-items-center">
                             @if ($course->langer_Mimage)
-                                <img src="{{ asset('storage/' . $course->langer_Mimage) }}" class="card-img-top"
-                                    alt="Course Image">
+                                <img src="{{ \Illuminate\Support\Str::startsWith($course->langer_Mimage, ['http://', 'https://'])
+                                    ? $course->langer_Mimage
+                                    : asset('storage/' . $course->langer_Mimage) }}"
+                                    class="card-img-top" alt="Course Image">
                             @endif
                             <div class="card-body d-flex flex-column align-items-center">
                                 <h5 class="card-title">{{ $course->langer_Mtitle }}</h5>
@@ -35,8 +37,10 @@
                     <div class="col-md-6">
                         <div class="card pb-3 shadow-lg border-0 h-100 text-center d-flex flex-column align-items-center">
                             @if ($course->couples_Mimage)
-                                <img src="{{ asset('storage/' . $course->couples_Mimage) }}" class="card-img-top"
-                                    alt="Course Image">
+                                <img src="{{ \Illuminate\Support\Str::startsWith($course->couples_Mimage, ['http://', 'https://'])
+                                    ? $course->couples_Mimage
+                                    : asset('storage/' . $course->couples_Mimage) }}"
+                                    class="card-img-top" alt="Course Image">
                             @endif
                             <div class="card-body d-flex flex-column align-items-center">
                                 <h5 class="card-title">{{ $course->couples_Mtitle }}</h5>
