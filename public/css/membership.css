@@ -154,7 +154,7 @@ body {
 .contacts_container .bot-title {
     padding: 28px 0 26px;
     color: #fff;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Segoe UI", sans-serif;
     font-size: 36px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -871,7 +871,7 @@ body {
     color: #fff;
 }
 .letter-header-text h2 {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Segoe UI", sans-serif;
     font-size: 1.7rem;
     font-weight: 700;
     margin: 0;
@@ -918,7 +918,7 @@ body {
 }
 .letter-intro-text strong {
     display: block;
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Segoe UI", sans-serif;
     font-size: 1.05rem;
     margin-bottom: 4px;
 }
