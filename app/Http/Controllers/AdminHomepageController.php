@@ -46,42 +46,40 @@ class AdminHomepageController extends Controller
 
         $homepage = HomepageContent::firstOrNew(['id' => 1]);
 
-        // Handle static images using ImageKit
-$imageFields = [
-    'carousel1', 'carousel2', 'carousel3', 'carousel4', 'carousel5',
-    'card1_image', 'card2_image', 'card3_image',
-];
+    // Handle static images using ImageKit
+    $imageFields = [
+        'carousel1', 'carousel2', 'carousel3', 'carousel4', 'carousel5',
+        'card1_image', 'card2_image', 'card3_image',
+    ];
 
-foreach ($imageFields as $field) {
-    if ($request->hasFile($field)) {
-        $oldImage = $homepage->{$field};
+    $imagesToDelete = [];
 
-        // Delete old image only if it is stored locally
-        if (
-            $oldImage &&
-            !Str::startsWith($oldImage, ['http://', 'https://']) &&
-            Storage::disk('public')->exists($oldImage)
-        ) {
-            Storage::disk('public')->delete($oldImage);
+    foreach ($imageFields as $field) {
+        if ($request->hasFile($field)) {
+            $oldImage = $homepage->{$field};
+
+            $folder = match ($field) {
+                'carousel1', 'carousel2', 'carousel3' => 'homepage/carousel/main',
+                'carousel4', 'carousel5' => 'homepage/carousel/courses',
+                default => 'homepage/cards',
+            };
+
+            // Upload replacement first
+            $uploadedImage = app(ImageKitService::class)->upload(
+                $request->file($field),
+                $folder
+            );
+
+            $validated[$field] = $uploadedImage['url'];
+
+            // Remember old image for deletion after database save
+            if ($oldImage && $oldImage !== $uploadedImage['url']) {
+                $imagesToDelete[] = $oldImage;
+            }
+        } else {
+            $validated[$field] = $homepage->{$field};
         }
-
-        // Upload new image to ImageKit
-        $folder = match ($field) {
-    'carousel1', 'carousel2', 'carousel3' => 'homepage/carousel/main',
-    'carousel4', 'carousel5' => 'homepage/carousel/courses',
-    default => 'homepage/cards',
-};
-
-$uploadedImage = app(ImageKitService::class)->upload(
-    $request->file($field),
-    $folder
-);
-
-        $validated[$field] = $uploadedImage['url'];
-    } else {
-        $validated[$field] = $homepage->{$field};
     }
-}
 
         // ── Preserve dynamic carousels exactly as they are ──────────────────
         // Dynamic carousels are managed exclusively via AJAX (saveDynamicCarousel /
@@ -89,6 +87,17 @@ $uploadedImage = app(ImageKitService::class)->upload(
         $validated['dynamic_carousels'] = $homepage->dynamic_carousels ?? [];
 
         $homepage->fill($validated)->save();
+
+        // Delete previous images only after the database saves successfully
+        $imageKit = app(ImageKitService::class);
+
+        foreach (array_unique($imagesToDelete) as $oldImage) {
+            if (Str::startsWith($oldImage, ['http://', 'https://'])) {
+                $imageKit->deleteByUrl($oldImage);
+            } elseif (Storage::disk('public')->exists($oldImage)) {
+                Storage::disk('public')->delete($oldImage);
+            }
+        }
 
         return back()->with('success', 'Homepage updated successfully!');
     }
@@ -115,6 +124,26 @@ $uploadedImage = app(ImageKitService::class)->upload(
             }
 
             $imgPath = $request->existing_image;
+        $oldImgPath = null;
+
+        // Identify the previous image when updating an existing carousel
+        if ($request->mode === 'update') {
+            $id = (int) $request->id;
+
+            foreach ($dynamic as $item) {
+                if (is_array($item) && (int) ($item['id'] ?? 0) === $id) {
+                    $oldImgPath = $item['image'] ?? null;
+                    break;
+                }
+            }
+
+            if ($oldImgPath === null) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Carousel not found for update.',
+                ]);
+            }
+        }
 
             if ($request->hasFile('image')) {
     $file     = $request->file('image');
@@ -171,6 +200,17 @@ $uploadedImage = app(ImageKitService::class)->upload(
             $homepage->dynamic_carousels = $dynamic;
             $homepage->save();
 
+            // Delete previous image only after the replacement is saved
+            if ($oldImgPath && $oldImgPath !== $imgPath) {  
+                $imageKit = app(ImageKitService::class);
+
+                if (Str::startsWith($oldImgPath, ['http://', 'https://'])) {
+                    $imageKit->deleteByUrl($oldImgPath);
+                } elseif (Storage::disk('public')->exists($oldImgPath)) {
+                    Storage::disk('public')->delete($oldImgPath);
+                }
+            }
+
             // Detect whether the saved file is a video so the blade can render it correctly
             $isVideo = false;
             if ($imgPath) {
@@ -215,17 +255,31 @@ $uploadedImage = app(ImageKitService::class)->upload(
                 $dynamic = [];
             }
 
-            $id         = (int) $request->id;
+            $id = (int) $request->id;
             $newDynamic = [];
+            $removedImage = null;
 
             foreach ($dynamic as $item) {
-                if (is_array($item) && ($item['id'] ?? 0) != $id) {
+                if (is_array($item) && (int) ($item['id'] ?? 0) === $id) {
+                    $removedImage = $item['image'] ?? null;
+                } else {
                     $newDynamic[] = $item;
                 }
             }
 
             $homepage->dynamic_carousels = $newDynamic;
             $homepage->save();
+
+            // Delete the removed image only after saving the updated carousel list
+            if ($removedImage) {
+                $imageKit = app(ImageKitService::class);
+
+                if (Str::startsWith($removedImage, ['http://', 'https://'])) {
+                    $imageKit->deleteByUrl($removedImage);
+                } elseif (Storage::disk('public')->exists($removedImage)) {
+                    Storage::disk('public')->delete($removedImage);
+                }
+            }
 
             return response()->json([
                 'success' => true,

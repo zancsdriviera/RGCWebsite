@@ -168,23 +168,25 @@ class AdminCoursesController extends Controller
         if ($request->hasFile($field)) {
             $oldImage = $course->$field;
 
-            // Delete old image only if it is stored locally
-            if (
-                $oldImage &&
-                !Str::startsWith($oldImage, ['http://', 'https://']) &&
-                Storage::disk('public')->exists($oldImage)
-            ) {
-                Storage::disk('public')->delete($oldImage);
-            }
+            $imageKit = app(ImageKitService::class);
 
-            // Upload replacement image to ImageKit
-            $uploadedImage = app(ImageKitService::class)->upload(
+            // Upload the replacement image first
+            $uploadedImage = $imageKit->upload(
                 $request->file($field),
                 'courses/main_card_image'
             );
 
             $course->$field = $uploadedImage['url'];
             $course->save();
+
+            // Delete the old image after successful replacement
+            if ($oldImage) {
+                if (Str::startsWith($oldImage, ['http://', 'https://'])) {
+                    $imageKit->deleteByUrl($oldImage);
+                } elseif (Storage::disk('public')->exists($oldImage)) {
+                    Storage::disk('public')->delete($oldImage);
+                }
+            }
         }
     }
 
@@ -303,8 +305,20 @@ class AdminCoursesController extends Controller
     {
         $course = Course::findOrFail($id);
 
+        $imageKit = app(ImageKitService::class);
+
         foreach (['langer_Mimage', 'couples_Mimage'] as $field) {
-            if ($course->$field) Storage::disk('public')->delete($course->$field);
+            $image = $course->$field;
+
+            if (!$image) {
+                continue;
+            }
+
+            if (Str::startsWith($image, ['http://', 'https://'])) {
+                $imageKit->deleteByUrl($image);
+            } else {
+                Storage::disk('public')->delete($image);
+            }
         }
 
         foreach (['langer_images', 'couples_images'] as $gallery) {
