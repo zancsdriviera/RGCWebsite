@@ -2,7 +2,8 @@ body {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 .custom-bg {
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
         url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
     background-position: center;
     background-size: cover;
@@ -128,4 +129,46 @@ body {
         font-size: 1.2rem;
         height: 80%;
     }
+}
+/* Extend ONLY the Courses banner image behind the navbar */
+.courses-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+    background: none;
+}
+
+.courses-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.courses-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
+}
+/* Shared coconut background */
+.backswing-section {
+    background-color: #f7f8f5;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.68)),
+        url("https://ik.imagekit.io/w87y1vfrm/BG_image/Coconut1.png");
+
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
 }

@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Membership')
+@section('body_class', 'membership-page')
 
 @push('styles')
     <link href="{{ asset('css/membership.css') }}" rel="stylesheet">
@@ -729,26 +730,28 @@
         </div>
     </div>
     <br>
-    <div class="carousel-wrapper">
-        <div class="carousel-container" id="membershipCarousel">
-            <button class="carousel-btn prev" data-action="prev" aria-label="Previous">&#10094;</button>
-            <div class="carousel-viewport">
-                <div class="carousel-track" role="list" aria-live="polite">
-                    @foreach ($members_data as $card)
-                        <div class="members-page" role="listitem">
-                            <div class="app-card text-center">
-                                <img src="{{ asset('storage/' . $card->file_path) }}" alt="Member"
-                                    class="img-fluid membership-thumb" style="cursor:pointer;" data-bs-toggle="modal"
-                                    data-bs-target="#membershipLightboxModal"
-                                    data-src="{{ asset('storage/' . $card->file_path) }}">
+    <section class="backswing-section py-5">
+        <div class="carousel-wrapper">
+            <div class="carousel-container" id="membershipCarousel">
+                <button class="carousel-btn prev" data-action="prev" aria-label="Previous">&#10094;</button>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" role="list" aria-live="polite">
+                        @foreach ($members_data as $card)
+                            <div class="members-page" role="listitem">
+                                <div class="app-card text-center">
+                                    <img src="{{ asset('storage/' . $card->file_path) }}" alt="Member"
+                                        class="img-fluid membership-thumb" style="cursor:pointer;" data-bs-toggle="modal"
+                                        data-bs-target="#membershipLightboxModal"
+                                        data-src="{{ asset('storage/' . $card->file_path) }}">
+                                </div>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
                 </div>
+                <button class="carousel-btn next" data-action="next" aria-label="Next">&#10095;</button>
             </div>
-            <button class="carousel-btn next" data-action="next" aria-label="Next">&#10095;</button>
         </div>
-    </div>
+    </section>
     <br>
 
     <div class="container-fluid my-0 contacts_container">
@@ -759,7 +762,7 @@
         </div>
     </div>
 
-    <div class="container-fluid my-0 banks_container">
+    <div class="container-fluid my-0 banks_container backswing-section">
         <div class="row justify-content-center text-center gx-2">
             @foreach ($banks as $bank)
                 <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">

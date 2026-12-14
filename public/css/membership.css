@@ -1311,3 +1311,76 @@ body {
         width: 100%;
     }
 }
+/* Extend ONLY the Membership banner image behind the navbar */
+.membership-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+    background: none;
+}
+
+.membership-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.membership-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
+}
+/* Normalize Membership navbar typography and icons */
+.membership-page .M1_navbar .top-contact-bar {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    font-size: 1.2rem !important;
+}
+
+.membership-page .M1_navbar .top-contact-bar .bi-telephone-fill {
+    font-family: "bootstrap-icons" !important;
+    font-size: 1.2rem !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+}
+
+.membership-page .M1_navbar .top-contact-bar .social-icon {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    font-size: 1.1rem !important;
+}
+
+.membership-page .M1_navbar .top-contact-bar .social-icon i {
+    font-family: "bootstrap-icons" !important;
+    font-size: inherit !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+}
+
+@media (max-width: 479px) {
+    .membership-page .M1_navbar .top-contact-bar .bi-telephone-fill,
+    .membership-page .M1_navbar .top-contact-bar .social-icon i {
+        font-size: 16px !important;
+    }
+}
+/* Shared coconut background */
+.backswing-section {
+    background-color: #f7f8f5;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.68)),
+        url("https://ik.imagekit.io/w87y1vfrm/BG_image/Coconut1.png");
+
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+}

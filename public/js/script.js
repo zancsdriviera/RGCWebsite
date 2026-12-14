@@ -377,8 +377,11 @@ const mainContent = document.querySelector("main.m_body");
 if (header && mainContent) {
     const isHomePage = document.body.classList.contains("home-page");
     const isAboutPage = document.body.classList.contains("about-page");
+    const isCoursesPage = document.body.classList.contains("courses-page");
+    const isMembershipPage =
+        document.body.classList.contains("membership-page");
 
-    if (isHomePage || isAboutPage) {
+    if (isHomePage || isAboutPage || isCoursesPage || isMembershipPage) {
         // Identify the banner for each page
         const banner = isHomePage
             ? document.querySelector(".main-carousel-wrapper")
@@ -387,21 +390,18 @@ if (header && mainContent) {
         function updateBannerHeader() {
             if (!banner) return;
 
-            // Get the banner's bottom edge relative to the viewport
             const bannerBottom = banner.getBoundingClientRect().bottom;
-
-            // Get the full height of the navigation header
             const headerHeight = header.getBoundingClientRect().height;
 
-            // Hide the header as soon as the banner bottom
-            // touches the header bottom.
+            // Keep navbar visible only while the banner remains behind it
             const shouldStick =
                 window.scrollY > 0 && bannerBottom > headerHeight;
 
             header.classList.toggle("sticky", shouldStick);
 
-            // Prevent content shifting
-            mainContent.style.paddingTop = "0px";
+            mainContent.style.paddingTop = shouldStick
+                ? headerHeight + "px"
+                : "0px";
         }
 
         window.addEventListener("scroll", updateBannerHeader, {
