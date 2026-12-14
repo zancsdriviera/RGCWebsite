@@ -129,8 +129,8 @@ if ($request->hasFile('header_logo')) {
 
     private function seedDefaultMenus()
     {
-        // Clear existing
-        MenuSetting::truncate();
+        // Clear existing navigation menus only
+MenuSetting::where('menu_type', '!=', 'config')->delete();
         
         // Default menus
         $defaultMenus = [
@@ -139,6 +139,7 @@ if ($request->hasFile('header_logo')) {
             ['menu_key' => 'about_us', 'menu_label' => 'ABOUT US', 'menu_type' => 'main', 'order' => 2, 'route_name' => 'aboutus.frontend', 'is_active' => true],
             ['menu_key' => 'courses', 'menu_label' => 'COURSES', 'menu_type' => 'main', 'order' => 3, 'url' => '/courses', 'is_active' => true],
             ['menu_key' => 'membership', 'menu_label' => 'MEMBERSHIP', 'menu_type' => 'main', 'order' => 4, 'route_name' => 'membership.frontend', 'is_active' => true],
+            ['menu_key' => 'announcements', 'menu_label' => 'ANNOUNCEMENT', 'menu_type' => 'main', 'order' => 5, 'url' => '/announcements', 'is_active' => true],
             
             // Dropdown parents
             ['menu_key' => 'facilities', 'menu_label' => 'FACILITIES', 'menu_type' => 'dropdown_parent', 'order' => 5, 'is_active' => true],
