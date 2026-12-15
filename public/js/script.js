@@ -399,9 +399,10 @@ if (header && mainContent) {
 
             header.classList.toggle("sticky", shouldStick);
 
-            mainContent.style.paddingTop = shouldStick
-                ? headerHeight + "px"
-                : "0px";
+            mainContent.style.paddingTop =
+                (isCoursesPage || isMembershipPage) && shouldStick
+                    ? headerHeight + "px"
+                    : "0px";
         }
 
         window.addEventListener("scroll", updateBannerHeader, {
@@ -420,9 +421,10 @@ if (header && mainContent) {
 
             header.classList.toggle("sticky", shouldStick);
 
-            mainContent.style.paddingTop = shouldStick
-                ? header.offsetHeight + "px"
-                : "0px";
+            mainContent.style.paddingTop =
+                (isCoursesPage || isMembershipPage) && shouldStick
+                    ? headerHeight + "px"
+                    : "0px";
         }
 
         window.addEventListener("scroll", updateStickyHeader, {
