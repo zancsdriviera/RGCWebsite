@@ -107,7 +107,6 @@
 .nav-link {
     font-size: 16px;
     color: #3ca857 !important;
-    font-weight: 500;
     padding: 10px 16px !important;
     border-radius: 18px;
     transition: all 0.1s ease;
@@ -136,6 +135,7 @@
     height: 3px;
     border-radius: 2px;
     background: #3ca857;
+    font-weight: bold;
 }
 
 /* ==========================================
