@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Grill Room')
-
+@section('body_class', 'grill-page')
 @push('styles')
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
     <link href="{{ asset('css/grill.css') }}" rel="stylesheet">
@@ -9,6 +9,9 @@
 
 @section('content')
     <div class="container-fluid px-0">
+        <div class="container-fluid custom-bg d-flex align-items-center p-0">
+            <h1 class="text-white custom-title m-0">FACILITIES</h1>
+        </div>
         {{-- Carousel --}}
         <div id="grillCarousel" class="carousel slide" data-bs-ride="false">
             <div class="carousel-inner">
@@ -30,7 +33,7 @@
                             return $item['type'];
                         }
                         // Old format: assume it's an image
-    return 'image';
+                        return 'image';
                     }
                 @endphp
 
@@ -554,15 +557,15 @@
                         <div class="menu-item-card card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
                             <div class="card-img-top" style="height: 160px; overflow: hidden; background-color: #f8f9fa;">
                                 ${imageUrl ? `
-                                                                                                                                    <img src="${imageUrl}" 
-                                                                                                                                         class="w-100 h-100 object-fit-cover transition-scale"
-                                                                                                                                         alt="${item.name}"
-                                                                                                                                         loading="lazy">
-                                                                                                                                ` : `
-                                                                                                                                    <div class="w-100 h-100 bg-gradient-light d-flex align-items-center justify-content-center">
-                                                                                                                                        <i class="bi bi-egg-fried fs-2 text-muted"></i>
-                                                                                                                                    </div>
-                                                                                                                                `}
+                                                                                                                                                            <img src="${imageUrl}" 
+                                                                                                                                                                 class="w-100 h-100 object-fit-cover transition-scale"
+                                                                                                                                                                 alt="${item.name}"
+                                                                                                                                                                 loading="lazy">
+                                                                                                                                                        ` : `
+                                                                                                                                                            <div class="w-100 h-100 bg-gradient-light d-flex align-items-center justify-content-center">
+                                                                                                                                                                <i class="bi bi-egg-fried fs-2 text-muted"></i>
+                                                                                                                                                            </div>
+                                                                                                                                                        `}
                             </div>
                             <div class="card-body text-center p-3">
                                 <h6 class="card-title fw-semibold mb-2 fs-6 text-dark">${item.name}</h6>

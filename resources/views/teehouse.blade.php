@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Facilities - Teehouse')
-
+@section('body_class', 'teehouse-page')
 @push('styles')
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
     <link href="{{ asset('css/Teehouse.css') }}" rel="stylesheet">

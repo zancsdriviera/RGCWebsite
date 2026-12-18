@@ -380,8 +380,22 @@ if (header && mainContent) {
     const isCoursesPage = document.body.classList.contains("courses-page");
     const isMembershipPage =
         document.body.classList.contains("membership-page");
+    const isAnnouncementPage =
+        document.body.classList.contains("announcement-page");
+    const isClubhousePage = document.body.classList.contains("clubhouse-page");
+    const isGrillPage = document.body.classList.contains("grill-page");
+    const isTeehousePage = document.body.classList.contains("teehouse-page");
 
-    if (isHomePage || isAboutPage || isCoursesPage || isMembershipPage) {
+    if (
+        isHomePage ||
+        isAboutPage ||
+        isCoursesPage ||
+        isMembershipPage ||
+        isAnnouncementPage ||
+        isClubhousePage ||
+        isGrillPage ||
+        isTeehousePage
+    ) {
         // Identify the banner for each page
         const banner = isHomePage
             ? document.querySelector(".main-carousel-wrapper")
@@ -400,7 +414,13 @@ if (header && mainContent) {
             header.classList.toggle("sticky", shouldStick);
 
             mainContent.style.paddingTop =
-                (isCoursesPage || isMembershipPage) && shouldStick
+                (isCoursesPage ||
+                    isMembershipPage ||
+                    isAnnouncementPage ||
+                    isClubhousePage ||
+                    isGrillPage ||
+                    isTeehousePage) &&
+                shouldStick
                     ? headerHeight + "px"
                     : "0px";
         }
@@ -422,7 +442,13 @@ if (header && mainContent) {
             header.classList.toggle("sticky", shouldStick);
 
             mainContent.style.paddingTop =
-                (isCoursesPage || isMembershipPage) && shouldStick
+                (isCoursesPage ||
+                    isMembershipPage ||
+                    isAnnouncementPage ||
+                    isClubhousePage ||
+                    isGrillPage ||
+                    isTeehousePage) &&
+                shouldStick
                     ? headerHeight + "px"
                     : "0px";
         }

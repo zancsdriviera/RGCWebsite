@@ -13,6 +13,48 @@ body {
     height: 100%;
     margin: 0;
 }
+/* ==========================================
+   GRILL ROOM NAVIGATION BACKGROUND
+========================================== */
+
+/* ==========================================
+   GRILL ROOM FACILITIES BANNER
+========================================== */
+
+.grill-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    height: 135px;
+    width: 100%;
+    font-family: "Baskervville SC", serif;
+    font-size: 64px;
+    letter-spacing: 10px;
+    margin-top: -35px;
+}
+
+.grill-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.grill-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
+    height: 87.5px;
+}
 
 /* ==================== */
 /* CAROUSEL STYLING */
@@ -518,4 +560,38 @@ body {
         image-rendering: -webkit-optimize-contrast;
         image-rendering: crisp-edges;
     }
+}
+/* ==========================================
+   GRILL ROOM TYPOGRAPHY STANDARDIZATION
+========================================== */
+
+/* 1. Baskervville SC: headings and titles */
+.grill-page h1,
+.grill-page h2,
+.grill-page h3,
+.grill-page h4,
+.grill-page h5,
+.grill-page h6 {
+    font-family: "Baskervville SC", serif;
+}
+
+/* 2. Lato: paragraphs and supporting text */
+.grill-page p,
+.grill-page li,
+.grill-page small,
+.grill-page .small,
+.grill-page .category-desc,
+.grill-page .menu-title,
+.grill-page .menu-price,
+.grill-page .category-badge,
+.grill-page .price-tag {
+    font-family: "Lato", sans-serif;
+}
+
+/* 3. Segoe UI: general interface elements */
+.grill-page button,
+.grill-page input,
+.grill-page select,
+.grill-page textarea {
+    font-family: "Segoe UI", sans-serif;
 }

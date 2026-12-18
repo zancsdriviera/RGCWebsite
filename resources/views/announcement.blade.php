@@ -1,6 +1,10 @@
 @extends('layouts.app')
 <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
 @section('title', isset($announcement) ? $announcement->title : 'Announcements')
+@section('body_class', isset($announcement) ? 'announcement-detail-page' : 'announcement-page')
+@push('styles')
+    <link href="{{ asset('css/announcement.css') }}" rel="stylesheet">
+@endpush
 <style>
     .top-title {
         font-family: "Anton", Arial, sans-serif;
@@ -27,6 +31,11 @@
 </style>
 
 @section('content')
+    @if (!isset($announcement))
+        <div class="container-fluid custom-bg d-flex align-items-center p-0">
+            <h1 class="text-white custom-title m-0">ANNOUNCEMENT</h1>
+        </div>
+    @endif
     <div class="container py-5">
         @if (isset($announcement))
             <!-- Detail View -->
@@ -66,9 +75,6 @@
                 </div>
             </div>
         @else
-            <!-- Listing View -->
-            <h1 class="top-title">ANNOUNCEMENT</h1>
-
             @if ($announcements->count() > 0)
                 <div class="row">
                     @foreach ($announcements as $item)

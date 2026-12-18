@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 @section('title', 'Facilities - Clubhouse')
-
+@section('body_class', 'clubhouse-page')
 @push('styles')
-    <link href="{{ asset('css/clubhouse.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/clubfacilities.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
 @endpush
 @section('content')
