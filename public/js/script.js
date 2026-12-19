@@ -390,9 +390,13 @@ if (header && mainContent) {
     const isCourseSchedulePage = document.body.classList.contains(
         "course-schedule-page",
     );
+    const isTournamentRatesPage = document.body.classList.contains(
+        "tournament-rates-page",
+    );
     const isHoleInOnePage =
         document.body.classList.contains("hole-in-one-page");
     const isRatesPage = document.body.classList.contains("rates-page");
+    const isContactUsPage = document.body.classList.contains("contact-us-page");
 
     if (
         isHomePage ||
@@ -407,7 +411,9 @@ if (header && mainContent) {
         isCouplesPage ||
         isCourseSchedulePage ||
         isHoleInOnePage ||
-        isRatesPage
+        isRatesPage ||
+        isTournamentRatesPage ||
+        isContactUsPage
     ) {
         // Identify the banner for each page
         // Identify the banner for each page
@@ -438,7 +444,9 @@ if (header && mainContent) {
                     isCouplesPage ||
                     isCourseSchedulePage ||
                     isHoleInOnePage ||
-                    isRatesPage) &&
+                    isRatesPage ||
+                    isTournamentRatesPage ||
+                    isContactUsPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";
@@ -471,7 +479,9 @@ if (header && mainContent) {
                     isCouplesPage ||
                     isCourseSchedulePage ||
                     isHoleInOnePage ||
-                    isRatesPage) &&
+                    isRatesPage ||
+                    isTournamentRatesPage ||
+                    isContactUsPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";

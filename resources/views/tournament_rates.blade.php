@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tournament Rates')
-
+@section('body_class', 'tournament-rates-page')
 @push('styles')
     <link href="{{ asset('css/tournament_rates.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">

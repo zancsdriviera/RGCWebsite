@@ -1,27 +1,50 @@
 body {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
+/* ==========================================
+   CONTACT US PAGE BANNER
+========================================== */
+
 .custom-bg {
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_4.webp");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background: none;
     height: 175px;
     width: 100%;
     font-family: "Anton", Arial, sans-serif;
     font-size: 64px;
     letter-spacing: 10px;
 }
-/* ----------------- TOP CONTACT BAR ----------------- */
-.top-contact-bar {
-    background-color: #256335;
-    color: white;
-    padding: 6px 0;
-    font-size: 1.2rem;
-    font-weight: bold;
+
+/* Extend banner image behind the transparent navbar */
+.contact-us-page .custom-bg {
+    position: relative;
+    isolation: isolate;
 }
+
+.contact-us-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_4.webp");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.contact-us-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
+}
+/* ----------------- TOP CONTACT BAR ----------------- */
 .social-icon {
     font-size: 1.1rem;
     transition: all 0.2s ease;

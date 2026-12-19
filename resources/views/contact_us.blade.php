@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Contact Us')
-
+@section('body_class', 'contact-us-page')
 @push('styles')
     <link href="{{ asset('css/contact_us.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
@@ -11,8 +11,8 @@
 
     @php
         // Fallbacks: if controller didn't pass variables, load them here so the view never errors.
-$mainInfo = $mainInfo ?? \App\Models\ContactUs::where('type', 'main')->first();
-$departments = $departments ?? \App\Models\ContactUs::where('type', 'department')->orderBy('id')->get();
+        $mainInfo = $mainInfo ?? \App\Models\ContactUs::where('type', 'main')->first();
+        $departments = $departments ?? \App\Models\ContactUs::where('type', 'department')->orderBy('id')->get();
     @endphp
 
     <div class="container-fluid custom-bg d-flex align-items-center p-0">

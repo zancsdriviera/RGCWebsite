@@ -1,18 +1,48 @@
 body {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
+/* ==========================================
+   TOURNAMENT RATES PAGE BANNER
+========================================== */
+
 .custom-bg {
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    background: none;
     height: 175px;
     width: 100%;
     font-family: "Anton", Arial, sans-serif;
     font-size: 64px;
     letter-spacing: 10px;
+}
+
+/* Extend banner image behind the transparent navbar */
+.tournament-rates-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+}
+
+.tournament-rates-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.tournament-rates-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
 }
 /* --------------------
    Titles
