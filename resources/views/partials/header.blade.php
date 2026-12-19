@@ -315,9 +315,39 @@
             </ul>
             <!-- Mobile Sidebar Language Selector -->
             <div class="mobile-sidebar-language d-lg-none">
-                <label for="mobile-lang-select">Language</label>
+                <label>Language</label>
 
-                <select id="mobile-lang-select" class="lang-select form-select form-select-sm">
+                <div class="dropdown lang-picker">
+                    <button class="btn btn-light dropdown-toggle lang-picker-toggle" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+
+                        <img class="lang-flag" src="https://flagcdn.com/gb.svg" alt="">
+                        <span class="lang-picker-label">English</span>
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <button type="button" class="dropdown-item lang-picker-option" data-lang="en"
+                            data-label="English">
+                            <img class="lang-flag" src="https://flagcdn.com/gb.svg" alt="">
+                            English
+                        </button>
+
+                        <button type="button" class="dropdown-item lang-picker-option" data-lang="ja"
+                            data-label="日本語">
+                            <img class="lang-flag" src="https://flagcdn.com/jp.svg" alt="">
+                            日本語
+                        </button>
+
+                        <button type="button" class="dropdown-item lang-picker-option" data-lang="ko"
+                            data-label="한국어">
+                            <img class="lang-flag" src="https://flagcdn.com/kr.svg" alt="">
+                            한국어
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hidden select used by Google Translate -->
+                <select id="mobile-lang-select" class="lang-select d-none">
                     <option value="en">English</option>
                     <option value="ja">日本語</option>
                     <option value="ko">한국어</option>
