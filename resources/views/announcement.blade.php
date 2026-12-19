@@ -31,11 +31,9 @@
 </style>
 
 @section('content')
-    @if (!isset($announcement))
-        <div class="container-fluid custom-bg d-flex align-items-center p-0">
-            <h1 class="text-white custom-title m-0">ANNOUNCEMENT</h1>
-        </div>
-    @endif
+    <div class="container-fluid custom-bg d-flex align-items-center p-0">
+        <h1 class="text-white custom-title m-0">ANNOUNCEMENT</h1>
+    </div>
     <div class="container py-5">
         @if (isset($announcement))
             <!-- Detail View -->

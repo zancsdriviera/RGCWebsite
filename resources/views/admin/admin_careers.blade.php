@@ -144,7 +144,38 @@
                 <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-bookmark-plus me-2"></i>Post Job
                     Opening</button>
             </div>
+        </form>
+        <!-- Application Form Settings -->
+        <form action="{{ route('admin.careers.application-link.update') }}" method="POST" class="card p-4 mb-4">
 
+            @csrf
+            @method('PUT')
+
+            <h5>Application Form Settings</h5>
+
+            <div class="mb-3">
+                <label class="form-label">Application Form URL</label>
+
+                <input type="url" name="application_url" class="form-control"
+                    value="{{ old('application_url', $careerSettings->application_url ?? '') }}"
+                    placeholder="https://docs.google.com/forms/d/e/...">
+
+                <small class="text-muted">
+                    Enter the Google Forms application link or another application URL.
+                    Leave this field empty to hide the APPLY NOW button.
+                </small>
+
+                @error('application_url')
+                    <div class="text-danger mt-1">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="text-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-link-45deg me-2"></i>
+                    Save Application Link
+                </button>
+            </div>
         </form>
 
         <!-- Display Uploaded Images -->

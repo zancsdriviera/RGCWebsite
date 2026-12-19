@@ -1,13 +1,17 @@
 /* Announcement banner */
-.announcement-page .custom-bg {
+.announcement-page .custom-bg,
+.announcement-detail-page .custom-bg {
     position: relative;
     isolation: isolate;
     background: none;
     height: 175px;
     width: 100%;
 }
-
-.announcement-page .custom-bg::before {
+.custom-title {
+    font-family: "Baskervville SC", serif !important;
+}
+.announcement-page .custom-bg::before,
+.announcement-detail-page .custom-bg::before {
     content: "";
     position: absolute;
     top: -180px;
@@ -27,15 +31,17 @@
     pointer-events: none;
 }
 
-.announcement-page .custom-bg .custom-title {
+.announcement-page .custom-bg .custom-title,
+.announcement-detail-page .custom-bg .custom-title {
     position: relative;
     z-index: 1;
-    font-family: "Baskervville SC", serif;
+    font-family: inherit;
 }
 
 /* Mobile banner height */
 @media (max-width: 900px) {
-    .announcement-page .custom-bg {
+    .announcement-page .custom-bg,
+    .announcement-detail-page .custom-bg {
         height: 138px;
     }
 }

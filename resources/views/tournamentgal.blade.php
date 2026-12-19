@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tournament Gallery')
-
+@section('body_class', 'tournament-gallery-page')
 @push('styles')
     <link href="{{ asset('css/tournamentgal.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">

@@ -381,7 +381,19 @@ if (header && mainContent) {
     const isMembershipPage =
         document.body.classList.contains("membership-page");
     const isAnnouncementPage =
-        document.body.classList.contains("announcement-page");
+        document.body.classList.contains("announcement-page") ||
+        document.body.classList.contains("announcement-detail-page");
+    const hasGallerySelection = new URLSearchParams(window.location.search).has(
+        "gallery",
+    );
+
+    const isTournamentGalleryPage =
+        document.body.classList.contains("tournament-gallery-page") ||
+        document.body.classList.contains("tournament-gallery-detail-page") ||
+        hasGallerySelection;
+    const isAnnouncementDetailPage = document.body.classList.contains(
+        "announcement-detail-page",
+    );
     const isClubhousePage = document.body.classList.contains("clubhouse-page");
     const isGrillPage = document.body.classList.contains("grill-page");
     const isTeehousePage = document.body.classList.contains("teehouse-page");
@@ -415,7 +427,8 @@ if (header && mainContent) {
         isRatesPage ||
         isTournamentRatesPage ||
         isContactUsPage ||
-        isCareersPage
+        isCareersPage ||
+        isTournamentGalleryPage
     ) {
         // Identify the banner for each page
         // Identify the banner for each page
@@ -449,7 +462,8 @@ if (header && mainContent) {
                     isRatesPage ||
                     isTournamentRatesPage ||
                     isContactUsPage ||
-                    isCareersPage) &&
+                    isCareersPage ||
+                    isTournamentGalleryPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";
@@ -463,37 +477,31 @@ if (header && mainContent) {
 
         updateBannerHeader();
     } else {
-        // Preserve existing sticky behavior on other pages
+        // Standard sticky behavior for pages without a banner.
+        // Announcement detail pages use this branch because they do not
+        // render the .custom-bg banner used by the main Announcement page.
         const headerOffset = header.offsetTop;
 
         function updateStickyHeader() {
             const shouldStick = window.scrollY > headerOffset;
+            const headerHeight = header.getBoundingClientRect().height;
 
             header.classList.toggle("sticky", shouldStick);
 
-            mainContent.style.paddingTop =
-                (isCoursesPage ||
-                    isMembershipPage ||
-                    isAnnouncementPage ||
-                    isClubhousePage ||
-                    isGrillPage ||
-                    isTeehousePage ||
-                    isLangerPage ||
-                    isCouplesPage ||
-                    isCourseSchedulePage ||
-                    isHoleInOnePage ||
-                    isRatesPage ||
-                    isTournamentRatesPage ||
-                    isContactUsPage ||
-                    isCareersPage) &&
-                shouldStick
-                    ? headerHeight + "px"
+            // The Announcement detail page needs space reserved for the
+            // fixed header once it becomes sticky, preventing content jump.
+            if (isAnnouncementDetailPage) {
+                mainContent.style.paddingTop = shouldStick
+                    ? `${headerHeight}px`
                     : "0px";
+            }
         }
 
         window.addEventListener("scroll", updateStickyHeader, {
             passive: true,
         });
+
+        window.addEventListener("resize", updateStickyHeader);
 
         updateStickyHeader();
     }

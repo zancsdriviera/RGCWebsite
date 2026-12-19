@@ -1,15 +1,40 @@
 /* Minimal modal and gallery styles (move to CSS file if desired) */
-.custom-bg {
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+/* ==========================================
+   TOURNAMENT SUB-GALLERY BANNER
+========================================== */
+
+body.tournament-gallery-detail-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+    background: none;
     height: 175px;
     width: 100%;
     font-family: "Anton", Arial, sans-serif;
     font-size: 64px;
     letter-spacing: 10px;
+}
+
+body.tournament-gallery-detail-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+body.tournament-gallery-detail-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
 }
 .gallery {
     --cols: 4;
