@@ -11,7 +11,7 @@
 @section('content')
     @if ($homepage)
         <div class="main-carousel-wrapper">
-            <div id="mainCarousel" class="carousel slide" data-bs-ride="false">
+            <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="10000">
                 <div class="carousel-inner">
                     {{-- Carousel 1–3 (cloud effect preserved) --}}
                     @php
