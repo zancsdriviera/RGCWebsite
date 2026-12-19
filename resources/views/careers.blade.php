@@ -42,12 +42,16 @@
         </div>
     </div>
 
-    <div class="apply-section">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfuD8qJiOnUJGfErM68BYcPjFs_71dXqhz3UYiQf9Pq5lMANw/viewform?usp=publish-editor"
-            target="_blank" rel="noopener noreferrer" class="apply-now-btn">
-            &#128196; APPLY NOW
-        </a>
-    </div>
+    @if ($careerSettings && $careerSettings->application_url)
+        <div class="apply-section">
+            <a href="{{ $careerSettings->application_url }}" target="_blank" rel="noopener noreferrer"
+                class="apply-now-btn">
+
+                &#128196; APPLY NOW
+
+            </a>
+        </div>
+    @endif
     <!-- Lightbox Modal -->
     <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CareerContent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Models\CareerPageSetting;
 
 class AdminCareerController extends Controller
 {
@@ -14,7 +15,13 @@ class AdminCareerController extends Controller
     public function index()
     {
         $careers = CareerContent::latest()->get();
-        return view('admin.admin_careers', compact('careers'));
+
+        $careerSettings = CareerPageSetting::firstOrCreate([]);
+
+        return view('admin.admin_careers', compact(
+            'careers',
+            'careerSettings'
+        ));
     }
 
     /**
@@ -67,5 +74,19 @@ class AdminCareerController extends Controller
 
         $career->delete();
         return back()->with('success', 'Job post deleted successfully!');
+    }
+    public function updateApplicationLink(Request $request)
+    {
+        $validated = $request->validate([
+            'application_url' => ['nullable', 'url', 'max:2048'],
+        ]);
+
+        $settings = CareerPageSetting::firstOrCreate([]);
+
+        $settings->update([
+            'application_url' => $validated['application_url'] ?: null,
+        ]);
+
+        return back()->with('success', 'Application link updated successfully!');
     }
 }
