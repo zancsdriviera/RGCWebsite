@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Courses Schedule')
-
+@section('body_class', 'course-schedule-page')
 @push('styles')
     <link href="{{ asset('css/coursesched.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">

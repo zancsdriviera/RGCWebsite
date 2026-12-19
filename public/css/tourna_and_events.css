@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════
    FONTS & BASE
 ═══════════════════════════════════════════════ */
-@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Baskervville+SC&family=Lato:wght@400;700;900&display=swap");
 
 :root {
     --dk-green: #107039;
@@ -26,8 +26,53 @@ html {
 }
 
 /* ═══════════════════════════════════════════════
+   UPCOMING EVENTS PAGE BANNER
+═══════════════════════════════════════════════ */
+
+.custom-bg {
+    background: none;
+    height: 175px;
+    width: 100%;
+    font-family: "Oswald", sans-serif;
+    font-size: 64px;
+    letter-spacing: 10px;
+}
+
+/* Extend banner image behind the transparent navbar */
+.announcement-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+}
+
+.announcement-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_4.webp");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.announcement-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════
    HEADER MARQUEE
 ═══════════════════════════════════════════════ */
+
 .header-title {
     font-family: "Oswald", sans-serif;
     font-weight: 600;
@@ -55,6 +100,7 @@ html {
     color: #fff;
     font-size: 1rem;
 }
+
 .header-title.marquee span::before {
     content: "⛳";
     margin-right: 12px;
@@ -64,6 +110,7 @@ html {
     0% {
         transform: translateX(100vw);
     }
+
     100% {
         transform: translateX(-100%);
     }
@@ -72,6 +119,7 @@ html {
 /* ═══════════════════════════════════════════════
    MAIN EVENT CAROUSEL
 ═══════════════════════════════════════════════ */
+
 .carousel-container {
     position: relative;
     overflow: hidden;
@@ -100,6 +148,7 @@ html {
     opacity: 0.92;
     transition: opacity 0.3s;
 }
+
 .carousel-card:hover .carousel-card-img {
     opacity: 1;
 }
@@ -145,6 +194,7 @@ html {
         box-shadow 0.2s;
     box-shadow: 0 4px 14px rgba(16, 112, 57, 0.35);
 }
+
 .carousel-card-body .btn:hover {
     background: var(--lt-green);
     transform: translateY(-2px);
@@ -174,14 +224,17 @@ html {
         transform 0.2s;
     backdrop-filter: blur(4px);
 }
+
 .carousel-prev:hover,
 .carousel-next:hover {
     background: var(--dk-green);
     transform: translateY(-50%) scale(1.08);
 }
+
 .carousel-prev {
     left: 16px;
 }
+
 .carousel-next {
     right: 16px;
 }
@@ -189,10 +242,12 @@ html {
 /* ═══════════════════════════════════════════════
    MODAL — VIEW DETAILS
 ═══════════════════════════════════════════════ */
+
 .main-modal-header {
     background: linear-gradient(135deg, var(--dk-green), #0d5c30) !important;
     border-bottom: 3px solid var(--lt-green);
 }
+
 .main-modal-header .modal-title {
     font-family: "Oswald", sans-serif;
     letter-spacing: 0.07em;
@@ -236,11 +291,13 @@ html {
     font-size: 0.85rem;
     margin-bottom: 5px;
 }
+
 .modal-grid .text-content {
     font-size: 0.9rem;
     color: var(--black);
     line-height: 1.6;
 }
+
 .modal-grid .text-block {
     background: #fff;
     border-radius: 8px;
@@ -248,6 +305,7 @@ html {
     border: 1px solid var(--border);
     height: 100%;
 }
+
 .modal-grid .col-md-6 {
     padding-right: 8px;
     padding-left: 8px;
@@ -271,6 +329,7 @@ html {
         background 0.2s,
         border-color 0.2s;
 }
+
 .file-link:hover {
     background: #e6f4ec;
     border-color: var(--dk-green);
@@ -279,6 +338,7 @@ html {
 /* ═══════════════════════════════════════════════
    PREVIOUS TOURNAMENTS
 ═══════════════════════════════════════════════ */
+
 .prev-title {
     font-family: "Oswald", sans-serif;
     font-size: 1.6rem;
@@ -290,6 +350,7 @@ html {
     color: var(--dk-green);
     position: relative;
 }
+
 /* Decorative underline */
 .prev-title::after {
     content: "";
@@ -327,6 +388,7 @@ html {
     text-align: center;
     border: 1px solid var(--border);
 }
+
 .prev-carousel-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 28px rgba(16, 112, 57, 0.2);
@@ -340,6 +402,7 @@ html {
     display: block;
     transition: transform 0.4s;
 }
+
 .prev-carousel-card:hover .prev-event-thumb {
     transform: scale(1.04);
 }
@@ -349,6 +412,7 @@ html {
     border-top: 1px solid var(--border);
     background: var(--off-white);
 }
+
 .prev-card-body .card-title {
     font-family: "Oswald", sans-serif;
     font-size: 0.9rem;
@@ -356,6 +420,7 @@ html {
     text-transform: uppercase;
     color: var(--black);
 }
+
 .prev-card-body .badge {
     font-size: 0.68rem;
     background: #d94f3d !important;
@@ -373,6 +438,7 @@ html {
     justify-content: center;
     gap: 10px;
 }
+
 .prev-prev-btn,
 .prev-next-btn {
     font-family: "Nunito", sans-serif;
@@ -389,12 +455,14 @@ html {
         color 0.2s,
         transform 0.15s;
 }
+
 .prev-prev-btn:hover:not(:disabled),
 .prev-next-btn:hover:not(:disabled) {
     background: var(--dk-green);
     color: #fff;
     transform: translateY(-1px);
 }
+
 .prev-prev-btn:disabled,
 .prev-next-btn:disabled {
     border-color: #ccc;
@@ -402,7 +470,12 @@ html {
     cursor: not-allowed;
     transform: none;
 }
-/* FIX: Prevent body shift when modal opens */
+
+/* ═══════════════════════════════════════════════
+   MODAL SCROLLBAR / LAYOUT FIXES
+═══════════════════════════════════════════════ */
+
+/* Prevent body shift when modal opens */
 body.modal-open {
     overflow: hidden !important;
     padding-right: 0 !important;
@@ -424,17 +497,11 @@ body.modal-open .prev-carousel-container {
     overflow-y: auto;
 }
 
-/* Fix for the carousel specifically */
-.carousel-container {
-    width: 100vw;
-    position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-}
+/* ═══════════════════════════════════════════════
+   CAROUSEL WIDTH
+═══════════════════════════════════════════════ */
 
-/* Alternative fix if the above causes issues */
+/* Keep the event carousel within the page width */
 .carousel-container {
     width: 100%;
     max-width: 100vw;
@@ -444,38 +511,47 @@ body.modal-open .prev-carousel-container {
 /* ═══════════════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════════════ */
+
 @media (max-width: 992px) {
     .prev-carousel-card {
         flex: 0 0 calc(45% - 10px);
     }
+
     .carousel-card-img {
         height: 400px;
     }
 }
+
 @media (max-width: 768px) {
     .prev-carousel-card {
         flex: 0 0 calc(70% - 10px);
     }
+
     .carousel-card-img {
         height: 300px;
     }
+
     .main-modal-body {
         padding: 16px;
     }
 }
+
 @media (max-width: 576px) {
     .prev-carousel-card {
         flex: 0 0 90%;
     }
+
     .carousel-card-img {
         height: 220px;
     }
+
     .carousel-prev,
     .carousel-next {
         width: 36px;
         height: 36px;
         font-size: 1.1rem;
     }
+
     .prev-title {
         font-size: 1.3rem;
     }
@@ -486,6 +562,7 @@ body.modal-open .prev-carousel-container {
     background: linear-gradient(135deg, var(--black), #2e3133);
     border-bottom: 3px solid var(--dk-green);
 }
+
 .prev-modal-header .modal-title {
     font-family: "Oswald", sans-serif;
     letter-spacing: 0.07em;
@@ -496,4 +573,50 @@ body.modal-open .prev-carousel-container {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+}
+/* ═══════════════════════════════════════════════
+   TOURNAMENT & EVENTS TYPOGRAPHY STANDARDIZATION
+═══════════════════════════════════════════════ */
+
+/* 1. Segoe UI: General page and interface elements */
+.announcement-page {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.announcement-page button,
+.announcement-page input,
+.announcement-page select,
+.announcement-page textarea {
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* 2. Baskervville SC: Headings and titles */
+.announcement-page .custom-bg,
+.announcement-page .custom-title,
+.announcement-page .header-title,
+.announcement-page .header-title span,
+.announcement-page .prev-title,
+.announcement-page .main-modal-header .modal-title,
+.announcement-page .prev-modal-header .modal-title,
+.announcement-page .scan-qr-title,
+.announcement-page .modal-grid .subtitle,
+.announcement-page .prev-card-body .card-title {
+    font-family: "Baskervville SC", serif;
+}
+
+/* 3. Lato: Paragraphs and supporting content */
+.announcement-page p,
+.announcement-page .modal-grid .text-content,
+.announcement-page .file-link {
+    font-family: "Lato", sans-serif;
+}
+
+/* 4. Segoe UI: Buttons and interactive elements */
+.announcement-page .carousel-card-body .btn,
+.announcement-page .carousel-prev,
+.announcement-page .carousel-next,
+.announcement-page .prev-prev-btn,
+.announcement-page .prev-next-btn,
+.announcement-page .prev-card-body .badge {
+    font-family: "Segoe UI", sans-serif;
 }

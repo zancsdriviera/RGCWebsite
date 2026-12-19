@@ -387,6 +387,12 @@ if (header && mainContent) {
     const isTeehousePage = document.body.classList.contains("teehouse-page");
     const isLangerPage = document.body.classList.contains("langer-page");
     const isCouplesPage = document.body.classList.contains("couples-page");
+    const isCourseSchedulePage = document.body.classList.contains(
+        "course-schedule-page",
+    );
+    const isHoleInOnePage =
+        document.body.classList.contains("hole-in-one-page");
+    const isRatesPage = document.body.classList.contains("rates-page");
 
     if (
         isHomePage ||
@@ -398,8 +404,12 @@ if (header && mainContent) {
         isGrillPage ||
         isTeehousePage ||
         isLangerPage ||
-        isCouplesPage
+        isCouplesPage ||
+        isCourseSchedulePage ||
+        isHoleInOnePage ||
+        isRatesPage
     ) {
+        // Identify the banner for each page
         // Identify the banner for each page
         const banner = isHomePage
             ? document.querySelector(".main-carousel-wrapper")
@@ -425,7 +435,10 @@ if (header && mainContent) {
                     isGrillPage ||
                     isTeehousePage ||
                     isLangerPage ||
-                    isCouplesPage) &&
+                    isCouplesPage ||
+                    isCourseSchedulePage ||
+                    isHoleInOnePage ||
+                    isRatesPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";
@@ -455,7 +468,10 @@ if (header && mainContent) {
                     isGrillPage ||
                     isTeehousePage ||
                     isLangerPage ||
-                    isCouplesPage) &&
+                    isCouplesPage ||
+                    isCourseSchedulePage ||
+                    isHoleInOnePage ||
+                    isRatesPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";

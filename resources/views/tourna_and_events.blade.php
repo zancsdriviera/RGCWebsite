@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tournament & Events')
-
+@section('body_class', 'announcement-page')
 @push('styles')
     <link href="{{ asset('css/tourna_and_events.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
@@ -14,6 +14,9 @@
 @section('content')
     <main class="m_body">
         <div class="container-fluid p-0">
+            <div class="container-fluid custom-bg d-flex align-items-center p-0">
+                <h1 class="text-white custom-title m-0">UPCOMING EVENTS</h1>
+            </div>
 
             {{-- MAIN EVENTS --}}
             @if ($mainEventsGrouped && $mainEventsGrouped->count())

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Hole-In-One')
-
+@section('body_class', 'hole-in-one-page')
 @push('styles')
     <link href="{{ asset('css/holeinone.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
