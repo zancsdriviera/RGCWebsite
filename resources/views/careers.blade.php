@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Careers')
-
+@section('body_class', 'careers-page')
 @push('styles')
     <link href="{{ asset('css/careers.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">

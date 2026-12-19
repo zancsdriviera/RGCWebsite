@@ -12,13 +12,12 @@ body {
     margin: 0;
 }
 
-/* Header / banner */
+/* ==========================================
+   CAREERS PAGE BANNER
+========================================== */
+
 .custom-bg {
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
-    background-position: center;
-    background-size: cover;
+    background: none;
     height: 175px;
     width: 100%;
     font-family: "Anton", Arial, sans-serif;
@@ -28,6 +27,37 @@ body {
     align-items: center;
     text-align: center;
     color: #fff;
+}
+
+/* Extend banner image behind the transparent navbar */
+.careers-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+}
+
+.careers-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.careers-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
 }
 
 /* Title section */

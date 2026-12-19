@@ -397,6 +397,7 @@ if (header && mainContent) {
         document.body.classList.contains("hole-in-one-page");
     const isRatesPage = document.body.classList.contains("rates-page");
     const isContactUsPage = document.body.classList.contains("contact-us-page");
+    const isCareersPage = document.body.classList.contains("careers-page");
 
     if (
         isHomePage ||
@@ -413,7 +414,8 @@ if (header && mainContent) {
         isHoleInOnePage ||
         isRatesPage ||
         isTournamentRatesPage ||
-        isContactUsPage
+        isContactUsPage ||
+        isCareersPage
     ) {
         // Identify the banner for each page
         // Identify the banner for each page
@@ -446,7 +448,8 @@ if (header && mainContent) {
                     isHoleInOnePage ||
                     isRatesPage ||
                     isTournamentRatesPage ||
-                    isContactUsPage) &&
+                    isContactUsPage ||
+                    isCareersPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";
@@ -481,7 +484,8 @@ if (header && mainContent) {
                     isHoleInOnePage ||
                     isRatesPage ||
                     isTournamentRatesPage ||
-                    isContactUsPage) &&
+                    isContactUsPage ||
+                    isCareersPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";
