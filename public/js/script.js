@@ -385,6 +385,8 @@ if (header && mainContent) {
     const isClubhousePage = document.body.classList.contains("clubhouse-page");
     const isGrillPage = document.body.classList.contains("grill-page");
     const isTeehousePage = document.body.classList.contains("teehouse-page");
+    const isLangerPage = document.body.classList.contains("langer-page");
+    const isCouplesPage = document.body.classList.contains("couples-page");
 
     if (
         isHomePage ||
@@ -394,7 +396,9 @@ if (header && mainContent) {
         isAnnouncementPage ||
         isClubhousePage ||
         isGrillPage ||
-        isTeehousePage
+        isTeehousePage ||
+        isLangerPage ||
+        isCouplesPage
     ) {
         // Identify the banner for each page
         const banner = isHomePage
@@ -419,7 +423,9 @@ if (header && mainContent) {
                     isAnnouncementPage ||
                     isClubhousePage ||
                     isGrillPage ||
-                    isTeehousePage) &&
+                    isTeehousePage ||
+                    isLangerPage ||
+                    isCouplesPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";
@@ -447,7 +453,9 @@ if (header && mainContent) {
                     isAnnouncementPage ||
                     isClubhousePage ||
                     isGrillPage ||
-                    isTeehousePage) &&
+                    isTeehousePage ||
+                    isLangerPage ||
+                    isCouplesPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";

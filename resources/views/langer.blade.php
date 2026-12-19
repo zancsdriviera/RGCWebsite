@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Courses - Langer')
-
+@section('body_class', 'langer-page')
 @push('styles')
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
     <link href="{{ asset('css/langer.css') }}" rel="stylesheet">
@@ -99,7 +99,7 @@
 
             {{-- ===== THUMBNAIL STRIP — no nav buttons, drag to scroll ===== --}}
             <div class="cg-thumbs-row">
-                <div class="cg-thumbs" id="thumbnailsContainer">
+                <div class="langer-thumbs" id="thumbnailsContainer">
                     @foreach ($langer->langer_images ?? [] as $index => $img)
                         <img class="thumb-img {{ $index === 0 ? 'active-thumb' : '' }}"
                             src="{{ asset('storage/' . $img['image']) }}" data-hole="{{ $img['hole'] ?? 1 }}"
@@ -147,7 +147,7 @@
             const redDistance = document.getElementById('redDistance');
             const menHandicap = document.getElementById('menHandicap');
             const ladiesHandicap = document.getElementById('ladiesHandicap');
-            const thumbs = document.querySelectorAll('.cg-thumbs img');
+            const thumbs = document.querySelectorAll('.langer-thumbs img');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
             const thumbnailsContainer = document.getElementById('thumbnailsContainer');

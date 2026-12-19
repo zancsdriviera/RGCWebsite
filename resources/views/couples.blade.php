@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Courses - Couples')
-
+@section('body_class', 'couples-page')
 @push('styles')
     <link href="{{ asset('css/couples.css') }}" rel="stylesheet">
     <link href="{{ asset('images/RivieraHeaderLogo3.png') }}" rel="icon">
@@ -41,7 +41,7 @@
                     @endphp
 
                     {{-- Clickable main image --}}
-                    <img id="mainImage" class="cg-main w-100 cg-main-clickable"
+                    <img id="mainImage" class="couples-main-image w-100 cg-main-clickable"
                         src="{{ asset('storage/' . $mainImage['image']) }}" alt="Main hole image" title="Click to enlarge">
 
                     {{-- Hole details overlay --}}
