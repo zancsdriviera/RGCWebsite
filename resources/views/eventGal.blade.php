@@ -23,6 +23,11 @@
             <hr class="dotted">
             <div class="green-bar" aria-hidden="true"></div>
         </div>
+        <div class="mb-3">
+            <a href="{{ route('event.gallery') }}" class="btn btn-secondary">
+                &larr; Back to Tournament Gallery
+            </a>
+        </div>
 
         <!-- Render gallery items server-side from $images -->
         <section class="gallery" data-gallery-id="{{ $galleryId }}">

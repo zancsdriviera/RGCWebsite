@@ -39,13 +39,6 @@
             <!-- Detail View -->
             <div class="row justify-content-center">
                 <div class="col-md-8">
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                            <li class="breadcrumb-item"><a href="{{ route('announcement.index') }}">Announcements</a></li>
-                            <li class="breadcrumb-item active">{{ $announcement->title }}</li>
-                        </ol>
-                    </nav>
 
                     <h1 class="mb-3">{{ $announcement->title }}</h1>
 

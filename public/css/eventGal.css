@@ -36,6 +36,9 @@ body.tournament-gallery-detail-page .custom-bg .custom-title {
     position: relative;
     z-index: 1;
 }
+.custom-bg .custom-title {
+    font-family: "Baskervville SC", serif !important;
+}
 .gallery {
     --cols: 4;
     display: grid;

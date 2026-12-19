@@ -35,6 +35,9 @@ body {
     position: relative;
     z-index: 1;
 }
+.custom-bg .custom-title {
+    font-family: "Baskervville SC", serif !important;
+}
 .card {
     min-height: 450px !important;
     border-radius: 20px !important;
@@ -263,4 +266,72 @@ body {
         font-size: 1.2rem;
         height: 80%;
     }
+}
+/* ==========================================
+   TOURNAMENT SUB-GALLERY HEADER BACKGROUND
+========================================== */
+
+body.tournament-subgallery-page .M1_navbar {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+/* Single continuous background behind navbar and banner */
+body.tournament-subgallery-page .M1_navbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(100% + 175px);
+
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_4.webp");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Keep navbar contents above the background */
+body.tournament-subgallery-page .M1_navbar > .top-contact-bar,
+body.tournament-subgallery-page .M1_navbar > .main-navbar {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+/* Remove the separate banner background */
+body.tournament-subgallery-page .custom-bg {
+    background: transparent !important;
+}
+
+body.tournament-subgallery-page .custom-bg::before {
+    display: none !important;
+}
+
+/* Small-screen banner height */
+@media (max-width: 479px) {
+    body.tournament-subgallery-page .M1_navbar::before {
+        height: calc(100% + 150px);
+    }
+}
+/* Keep the Tournament Gallery title visible above the navbar background */
+body:has(.M1_navbar.tournament-subgallery-header) .custom-bg {
+    position: relative;
+    z-index: 1001;
+    background: transparent !important;
+}
+
+body:has(.M1_navbar.tournament-subgallery-header) .custom-bg .custom-title {
+    position: relative;
+    z-index: 1002;
+    color: #ffffff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
