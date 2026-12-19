@@ -119,7 +119,7 @@
 }
 
 .nav-link.active {
-    color: #ffffff !important;
+    color: #979797 !important;
     background-color: #f0f7f380;
     font-weight: bold;
     position: relative;
