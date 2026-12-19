@@ -209,6 +209,12 @@ Route::prefix('admin')
         // Careers CMS
         Route::get('/careers', [AdminCareerController::class, 'index'])->name('careers.index');
         Route::post('/careers', [AdminCareerController::class, 'store'])->name('careers.store');
+
+        // Application Form URL Settings
+        Route::put('/careers/application-link', [AdminCareerController::class, 'updateApplicationLink'])
+            ->name('careers.application-link.update');
+
+        // Update and Delete Career Images
         Route::put('/careers/{career}', [AdminCareerController::class, 'update'])->name('careers.update');
         Route::delete('/careers/{career}', [AdminCareerController::class, 'destroy'])->name('careers.destroy');
 
