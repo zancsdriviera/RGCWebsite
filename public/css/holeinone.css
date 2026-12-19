@@ -43,6 +43,9 @@
     position: relative;
     z-index: 1;
 }
+.custom-title {
+    font-family: "Baskervville SC", serif;
+}
 
 .sort-icon {
     font-size: 14px;

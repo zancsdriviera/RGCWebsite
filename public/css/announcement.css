@@ -30,6 +30,7 @@
 .announcement-page .custom-bg .custom-title {
     position: relative;
     z-index: 1;
+    font-family: "Baskervville SC", serif;
 }
 
 /* Mobile banner height */

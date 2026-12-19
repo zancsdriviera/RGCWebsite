@@ -44,6 +44,9 @@ body {
     position: relative;
     z-index: 1;
 }
+.custom-title {
+    font-family: "Baskervville SC", serif;
+}
 /* --------------------
    Titles
 -------------------- */
