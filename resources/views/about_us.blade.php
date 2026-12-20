@@ -160,7 +160,8 @@
                     style="background-color: #B9C19F;">
                     <h2 class="txtSwing">SWINGIN’ TO WINNIN’</h2>
                     <p class="mission_txt mb-0">
-                        Tournament have become the lifeblood of Riviera golf and country since the Lange and Couples courses
+                        Tournament have become the lifeblood of Riviera golf and country since the Langer and Couples
+                        courses
                         were opened in 1998. <br>
                         <br>In March of that year Riviera hosted the Philippine Open, the most prestigious long-running
                         event in Asian golf. In November 1998, the Centennial Cup was also held at the Club. <br>
