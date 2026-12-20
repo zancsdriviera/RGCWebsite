@@ -199,6 +199,16 @@ Route::prefix('admin')
         Route::delete('/membership/applications/{id}',          [AdminMembershipController::class, 'destroyApplication'])->name('membership.applications.destroy');
         Route::post('/membership/applications/bulk-destroy',    [AdminMembershipController::class, 'bulkDestroyApplications'])->name('membership.applications.bulkDestroy');
 
+                // Membership Committee Personnel
+        Route::post('/membership/committee', [AdminMembershipController::class, 'storeCommitteeMember'])
+            ->name('membership.committee.store');
+
+        Route::put('/membership/committee/{id}', [AdminMembershipController::class, 'updateCommitteeMember'])
+            ->name('membership.committee.update');
+
+        Route::delete('/membership/committee/{id}', [AdminMembershipController::class, 'destroyCommitteeMember'])
+            ->name('membership.committee.destroy');
+
         // Contact CMS
         Route::get('/contact', [AdminContactUsController::class, 'index'])->name('contact.index');
         Route::post('/contact/main/update', [AdminContactUsController::class, 'updateMain'])->name('contact.updateMain');

@@ -130,7 +130,7 @@ if ($request->hasFile('header_logo')) {
     private function seedDefaultMenus()
     {
         // Clear existing navigation menus only
-MenuSetting::where('menu_type', '!=', 'config')->delete();
+    MenuSetting::where('menu_type', '!=', 'config')->delete();
         
         // Default menus
         $defaultMenus = [

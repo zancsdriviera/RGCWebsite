@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MembershipCommitteeMember;
 use Illuminate\Http\Request;
 use App\Models\MembershipContent;
 use App\Models\MembershipApplication;
@@ -86,6 +87,26 @@ class MembershipController extends Controller
         $mt = $request->input('membership_type');
         $data['membership_type'] = $mt ? [$mt] : null;
 
+        // Save the current committee with the application.
+        // This does not add fields to or change the public application form.
+        $committeeSnapshot = MembershipCommitteeMember::query()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get(['name', 'position'])
+            ->map(function ($member) {
+                return [
+                    'name' => $member->name,
+                    'position' => $member->position,
+                ];
+            })
+            ->values()
+            ->all();
+
+        if (empty($committeeSnapshot)) {
+            $committeeSnapshot = MembershipApplication::legacyCommitteeMembers();
+        }
+
+        $data['committee_snapshot'] = $committeeSnapshot;
         $application = MembershipApplication::create($data);
         return redirect()->route('membership.application.show', $application->id);
     }
@@ -295,8 +316,74 @@ class MembershipController extends Controller
     // BUILD PDF
     // =========================================================
     public function buildPdf(MembershipApplication $app)
-    {
-        $v = fn($val) => $val ?: '';
+{
+    
+        // Retrieve this application's saved committee snapshot.
+    // Use committee_snapshot, which is the actual database column.
+    $committeeMembers = $app->committee_snapshot;
+
+    // Decode JSON if the database returns a string.
+    if (is_string($committeeMembers)) {
+        $decoded = json_decode($committeeMembers, true);
+        $committeeMembers = is_array($decoded) ? $decoded : [];
+    }
+
+    // Ensure the committee data is always an array.
+    if (!is_array($committeeMembers)) {
+        $committeeMembers = [];
+    }
+
+    // Keep only valid committee member entries.
+    $committeeMembers = array_values(
+        array_filter($committeeMembers, fn($member) => is_array($member))
+    );
+
+    // Older applications may not have a saved committee snapshot.
+    // Capture the current committee the first time their PDF is generated.
+    if (empty($committeeMembers)) {
+
+        $committeeMembers = MembershipCommitteeMember::query()
+            ->orderByRaw("
+                CASE
+                    WHEN LOWER(TRIM(position)) LIKE 'chairman%' THEN 0
+                    ELSE 1
+                END
+            ")
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get(['name', 'position'])
+            ->map(function ($member) {
+                return [
+                    'name' => $member->name,
+                    'position' => $member->position,
+                ];
+            })
+            ->values()
+            ->all();
+
+        // Fall back to the original committee if no current entries exist.
+        if (empty($committeeMembers)) {
+            $committeeMembers = MembershipApplication::legacyCommitteeMembers();
+        }
+
+        // Save the snapshot so future PDF downloads use the same committee.
+        $app->committee_snapshot = $committeeMembers;
+        $app->save();
+    }
+
+    // Always put the Chairman first.
+    usort($committeeMembers, function ($a, $b) {
+        $positionA = strtolower(trim((string) ($a['position'] ?? '')));
+        $positionB = strtolower(trim((string) ($b['position'] ?? '')));
+
+        $rankA = str_starts_with($positionA, 'chairman') ? 0 : 1;
+        $rankB = str_starts_with($positionB, 'chairman') ? 0 : 1;
+
+        return $rankA <=> $rankB;
+    });
+
+
+    $v = fn($val) => $val ?: '';
         $d = fn($dt)  => $dt  ? date('M d, Y', strtotime($dt)) : '';
 
         // Decode JSON safely
@@ -622,46 +709,111 @@ class MembershipController extends Controller
         $pdf->SetY($eY + 58);
 
         // Committee pinned to bottom
-        $commY = self::FY - 95;
-        $pdf->SetXY(self::ML, $commY);
-        $pdf->SetFont('helvetica', 'B', 10.5);
-        $pdf->Cell(self::CW, 7, 'Membership Committee', 0, 1, 'L');
+$commY = self::FY - 95;
 
-        $bY = $pdf->GetY() + 1;
-        $pdf->Rect(self::ML, $bY, 4, 4);
-        $pdf->SetFont('helvetica', '', 8.5);
-        $pdf->SetXY(self::ML + 6, $bY - 0.5);
-        $pdf->Cell(30, 6, 'Approved', 0, 0, 'L');
-        $pdf->Rect(self::ML + 42, $bY, 4, 4);
-        $pdf->SetXY(self::ML + 48, $bY - 0.5);
-        $pdf->Cell(35, 6, 'Disapproved', 0, 1, 'L');
-        $pdf->Ln(10);
+$pdf->SetXY(self::ML, $commY);
+$pdf->SetFont('helvetica', 'B', 10.5);
+$pdf->Cell(self::CW, 7, 'Membership Committee', 0, 1, 'L');
 
-        $cX = self::ML + 88; $cW = self::CW - 88; $cY = $pdf->GetY();
-        $pdf->Line($cX, $cY, $cX + $cW, $cY);
-        $pdf->SetFont('helvetica', 'B', 9);
-        $pdf->SetXY($cX, $cY + 2);
-        $pdf->Cell($cW, 5, 'RAFAEL C. VALENCIA', 0, 1, 'C');
-        $pdf->SetFont('helvetica', '', 8);
-        $pdf->SetX($cX);
-        $pdf->Cell($cW, 4, 'Chairman, Membership Committee', 0, 1, 'C');
-        $pdf->Ln(10);
+// Approval options — left side
+$bY = $pdf->GetY() + 1;
 
-        $mW = ($cW - 4) / 2;
-        foreach ([0, 1] as $_) {
-            $mY = $pdf->GetY();
-            foreach ([[$cX, 'EDWARD E. CARRANZA'], [$cX + $mW + 4, 'JEONG SOON HWANG']] as [$mx, $mn]) {
-                $pdf->Line($mx, $mY, $mx + $mW, $mY);
-                $pdf->SetFont('helvetica', 'B', 8.5);
-                $pdf->SetXY($mx, $mY + 2);
-                $pdf->Cell($mW, 5, $mn, 0, 0, 'C');
-                $pdf->SetFont('helvetica', '', 8);
-                $pdf->SetXY($mx, $mY + 7);
-                $pdf->Cell($mW, 4, 'Member', 0, 0, 'C');
-            }
-            $pdf->SetY($mY + 14);
-            $pdf->Ln(4);
-        }
+$pdf->Rect(self::ML, $bY, 4, 4);
+
+$pdf->SetFont('helvetica', '', 8.5);
+$pdf->SetXY(self::ML + 6, $bY - 0.5);
+$pdf->Cell(30, 6, 'Approved', 0, 0, 'L');
+
+$pdf->Rect(self::ML + 42, $bY, 4, 4);
+
+$pdf->SetXY(self::ML + 48, $bY - 0.5);
+$pdf->Cell(35, 6, 'Disapproved', 0, 1, 'L');
+
+// Committee personnel — right side
+$cX = self::ML + 88;
+$cW = self::CW - 88;
+
+// Separate the Chairman from the other committee members.
+$chairman = null;
+$otherCommitteeMembers = [];
+
+foreach ($committeeMembers as $member) {
+    $position = strtolower(trim((string) ($member['position'] ?? '')));
+
+    if ($chairman === null && str_starts_with($position, 'chairman')) {
+        $chairman = $member;
+    } else {
+        $otherCommitteeMembers[] = $member;
+    }
+}
+
+$memberStartY = $commY + 22;
+$memberCellW = ($cW - 4) / 2;
+
+// FIRST ROW — Chairman centered between the two columns.
+$regularStartY = $memberStartY;
+
+if ($chairman !== null) {
+    $chairmanW = $memberCellW;
+    $chairmanX = $cX + (($cW - $chairmanW) / 2);
+
+    $chairmanName = trim((string) ($chairman['name'] ?? ''));
+    $chairmanPosition = trim((string) ($chairman['position'] ?? ''));
+
+    // Chairman signature line
+    $pdf->Line(
+        $chairmanX,
+        $memberStartY,
+        $chairmanX + $chairmanW,
+        $memberStartY
+    );
+
+    // Chairman name
+    $pdf->SetFont('helvetica', 'B', 8.5);
+    $pdf->SetXY($chairmanX, $memberStartY + 2);
+    $pdf->Cell($chairmanW, 4, $chairmanName, 0, 0, 'C', false, '', 3);
+
+    // Chairman position
+    $pdf->SetFont('helvetica', '', 7.5);
+    $pdf->SetXY($chairmanX, $memberStartY + 7);
+    $pdf->Cell($chairmanW, 4, $chairmanPosition, 0, 0, 'C', false, '', 3);
+
+    // Move the remaining members to the second row.
+    $regularStartY += 18;
+}
+
+// REMAINING ROWS — other committee members in two columns.
+$memberRows = array_chunk(array_values($otherCommitteeMembers), 2);
+
+$availableHeight = max(0, self::FY - 12 - $regularStartY);
+$rowCount = count($memberRows);
+
+$rowHeight = $rowCount > 0
+    ? min(18, $availableHeight / $rowCount)
+    : 18;
+
+foreach ($memberRows as $rowIndex => $members) {
+    foreach ($members as $colIndex => $member) {
+        $mx = $cX + ($colIndex * ($memberCellW + 4));
+        $my = $regularStartY + ($rowIndex * $rowHeight);
+
+        $name = trim((string) ($member['name'] ?? ''));
+        $position = trim((string) ($member['position'] ?? ''));
+
+        // Signature line
+        $pdf->Line($mx, $my, $mx + $memberCellW, $my);
+
+        // Personnel name
+        $pdf->SetFont('helvetica', 'B', 8.5);
+        $pdf->SetXY($mx, $my + 2);
+        $pdf->Cell($memberCellW, 4, $name, 0, 0, 'C', false, '', 3);
+
+        // Personnel position
+        $pdf->SetFont('helvetica', '', 7.5);
+        $pdf->SetXY($mx, $my + 7);
+        $pdf->Cell($memberCellW, 4, $position, 0, 0, 'C', false, '', 3);
+    }
+}
 
         // ═══════════════════════════════════════════════════════
         // PAGE 4 — DATA PRIVACY STATEMENT

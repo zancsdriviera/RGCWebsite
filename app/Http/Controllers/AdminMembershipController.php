@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use setasign\Fpdi\Tcpdf\Fpdi;
+use App\Models\MembershipCommitteeMember;
 
 class AdminMembershipController extends Controller
 {
@@ -16,9 +17,22 @@ class AdminMembershipController extends Controller
      */
     public function index()
     {
-        $contents     = MembershipContent::orderBy('type')->orderByDesc('id')->get();
+        $contents = MembershipContent::orderBy('type')
+            ->orderByDesc('id')
+            ->get();
+
         $applications = MembershipApplication::orderByDesc('id')->get();
-        return view('admin.admin_membership', compact('contents', 'applications'));
+
+        $committeeMembers = MembershipCommitteeMember::query()
+            ->orderByRaw("CASE WHEN LOWER(position) LIKE '%chairman%' THEN 0 ELSE 1 END")
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+        return view('admin.admin_membership', compact(
+            'contents',
+            'applications',
+            'committeeMembers'
+        ));
     }
 
     /**
@@ -119,6 +133,56 @@ class AdminMembershipController extends Controller
         return redirect()->route('admin.membership.index')
             ->with('success', 'Content successfully deleted.');
     }
+    // ── Membership Committee Personnel Management ─────────────────────────────
+
+/**
+ * Add committee member
+ */
+public function storeCommitteeMember(Request $request)
+{
+    $validated = $request->validate([
+        'position' => 'required|string|max:255',
+        'name' => 'required|string|max:255',
+    ]);
+
+    $validated['sort_order'] =
+        (MembershipCommitteeMember::max('sort_order') ?? -1) + 1;
+
+    MembershipCommitteeMember::create($validated);
+
+    return redirect()->route('admin.membership.index')
+        ->with('success', 'Committee member successfully added.');
+}
+
+/**
+ * Update committee member
+ */
+public function updateCommitteeMember(Request $request, $id)
+{
+    $member = MembershipCommitteeMember::findOrFail($id);
+
+    $validated = $request->validate([
+        'position' => 'required|string|max:255',
+        'name' => 'required|string|max:255',
+    ]);
+
+    $member->update($validated);
+
+    return redirect()->route('admin.membership.index')
+        ->with('success', 'Committee member successfully updated.');
+}
+
+/**
+ * Delete committee member
+ */
+public function destroyCommitteeMember($id)
+{
+    $member = MembershipCommitteeMember::findOrFail($id);
+    $member->delete();
+
+    return redirect()->route('admin.membership.index')
+        ->with('success', 'Committee member successfully deleted.');
+}
 
     // ── Application Management ────────────────────────────────────────────────
 
@@ -126,30 +190,42 @@ class AdminMembershipController extends Controller
      * View single application (returns JSON for modal)
      */
     public function viewApplication($id)
-    {
-        $application = MembershipApplication::findOrFail($id);
-        return response()->json($application);
-    }
+{
+    $application = MembershipApplication::findOrFail($id);
+
+    return response()->json(
+        $application->append('committee_for_display')
+    );
+}
 
     /**
      * Download application as PDF — reuses MembershipController::buildPdf
      */
     public function downloadApplication($id)
-    {
-        $app = MembershipApplication::findOrFail($id);
+{
+    $app = MembershipApplication::findOrFail($id);
 
-        // Reuse the shared PDF builder from MembershipController
-        $membershipCtrl = new MembershipController();
-        $pdf      = $membershipCtrl->buildPdf($app);
-        $filename = 'membership-application-' .
-            preg_replace('/[^A-Za-z0-9]/', '-', $app->family_name) . '-' .
-            preg_replace('/[^A-Za-z0-9]/', '-', $app->given_name) . '.pdf';
+    $membershipCtrl = new MembershipController();
 
-        return response($pdf->Output($filename, 'S'), 200, [
-            'Content-Type'        => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
-        ]);
-    }
+    // buildPdf() already returns a Laravel Response containing the PDF.
+    $response = $membershipCtrl->buildPdf($app);
+
+    $familyName = preg_replace('/[^A-Za-z0-9]+/', '-', $app->family_name ?? 'applicant');
+    $givenName = preg_replace('/[^A-Za-z0-9]+/', '-', $app->given_name ?? 'applicant');
+
+    $filename = 'membership-application-' .
+        trim($familyName, '-') . '-' .
+        trim($givenName, '-') . '.pdf';
+
+    // Force the browser to download the generated PDF.
+    $response->headers->set('Content-Type', 'application/pdf');
+    $response->headers->set(
+        'Content-Disposition',
+        'attachment; filename="' . $filename . '"'
+    );
+
+    return $response;
+}
 
     /**
      * Delete single application
