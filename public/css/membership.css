@@ -151,7 +151,7 @@ body {
     flex-direction: column;
     align-items: center;
 }
-.contacts_container .bot-title {
+.contacts_container {
     padding: 28px 0 26px;
     color: #fff;
     font-family: "Segoe UI", sans-serif;
@@ -159,6 +159,10 @@ body {
     font-weight: 700;
     letter-spacing: 3px;
     margin: 0;
+}
+.bot-title {
+    font-family: "Baskervville SC", serif !important;
+    font-size: 38px !important;
 }
 
 /* ── Banks ────────────────────────────────────────────── */
@@ -1384,4 +1388,38 @@ body {
     background-size: 100% auto;
     background-position: center top;
     background-repeat: no-repeat;
+}
+/* ==========================================
+   MEMBERSHIP APPLICATION DETAIL BANNER
+========================================== */
+
+.membership-application-page .custom-bg {
+    position: relative;
+    isolation: isolate;
+    background: none;
+}
+
+.membership-application-page .custom-bg::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 180px);
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://ik.imagekit.io/w87y1vfrm/HOME/Carousel/Home_Image_5.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.membership-application-page .custom-bg .custom-title {
+    position: relative;
+    z-index: 1;
 }

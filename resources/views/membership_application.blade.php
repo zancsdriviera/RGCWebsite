@@ -1,13 +1,13 @@
 @extends('layouts.app')
 @section('title', 'Membership Application — Riviera Golf Club')
-
+@section('body_class', 'membership-application-page')
 @push('styles')
     <link href="{{ asset('css/membership.css') }}" rel="stylesheet">
     <link rel="icon" href="{{ asset('images/RivieraHeaderLogo3.png') }}">
     <style>
         /* ═══════════════════════════════════════════════════════
-           BASE LETTER STYLES
-        ═══════════════════════════════════════════════════════ */
+                   BASE LETTER STYLES
+                ═══════════════════════════════════════════════════════ */
         .letter-outer-wrap {
             background: #e8ebe8;
             padding: 0 0 40px;
@@ -558,8 +558,8 @@
         }
 
         /* ═══════════════════════════════════════════════════════
-           PRINT STYLES
-        ═══════════════════════════════════════════════════════ */
+                   PRINT STYLES
+                ═══════════════════════════════════════════════════════ */
         @media print {
             body * {
                 visibility: hidden;
@@ -663,7 +663,10 @@
 @endpush
 
 @section('content')
-
+    {{-- MEMBERSHIP APPLICATION BANNER --}}
+    <div class="container-fluid custom-bg d-flex align-items-center p-0 no-print">
+        <h1 class="text-white custom-title m-0">MEMBERSHIP APPLICATION</h1>
+    </div>
     {{-- ── Action Buttons ──────────────────────────────────────────────────── --}}
     <div class="app-actions-bar no-print">
         <button class="btn-app-action btn-download" onclick="savePDF()">

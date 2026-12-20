@@ -410,6 +410,9 @@ if (header && mainContent) {
     const isRatesPage = document.body.classList.contains("rates-page");
     const isContactUsPage = document.body.classList.contains("contact-us-page");
     const isCareersPage = document.body.classList.contains("careers-page");
+    const isMembershipApplicationPage = document.body.classList.contains(
+        "membership-application-page",
+    );
 
     if (
         isHomePage ||
@@ -428,7 +431,8 @@ if (header && mainContent) {
         isTournamentRatesPage ||
         isContactUsPage ||
         isCareersPage ||
-        isTournamentGalleryPage
+        isTournamentGalleryPage ||
+        isMembershipApplicationPage
     ) {
         // Identify the banner for each page
         // Identify the banner for each page
@@ -463,7 +467,8 @@ if (header && mainContent) {
                     isTournamentRatesPage ||
                     isContactUsPage ||
                     isCareersPage ||
-                    isTournamentGalleryPage) &&
+                    isTournamentGalleryPage ||
+                    isMembershipApplicationPage) &&
                 shouldStick
                     ? headerHeight + "px"
                     : "0px";
