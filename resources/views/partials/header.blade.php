@@ -321,26 +321,30 @@
                     <button class="btn btn-light dropdown-toggle lang-picker-toggle" type="button"
                         data-bs-toggle="dropdown" aria-expanded="false">
 
-                        <img class="lang-flag" src="https://flagcdn.com/gb.svg" alt="">
+                        <img class="lang-flag" src="https://flagcdn.com/gb.svg" alt="" width="28"
+                            height="20" loading="eager" decoding="async">
                         <span class="lang-picker-label">English</span>
                     </button>
 
                     <div class="dropdown-menu">
                         <button type="button" class="dropdown-item lang-picker-option" data-lang="en"
                             data-label="English">
-                            <img class="lang-flag" src="https://flagcdn.com/gb.svg" alt="">
+                            <img class="lang-flag" src="https://flagcdn.com/gb.svg" alt="" width="28"
+                                height="20" loading="eager" decoding="async">
                             English
                         </button>
 
                         <button type="button" class="dropdown-item lang-picker-option" data-lang="ja"
                             data-label="日本語">
-                            <img class="lang-flag" src="https://flagcdn.com/jp.svg" alt="">
+                            <img class="lang-flag" src="https://flagcdn.com/jp.svg" alt="" width="28"
+                                height="20" loading="eager" decoding="async">
                             日本語
                         </button>
 
                         <button type="button" class="dropdown-item lang-picker-option" data-lang="ko"
                             data-label="한국어">
-                            <img class="lang-flag" src="https://flagcdn.com/kr.svg" alt="">
+                            <img class="lang-flag" src="https://flagcdn.com/kr.svg" alt="" width="28"
+                                height="20" loading="eager" decoding="async">
                             한국어
                         </button>
                     </div>
