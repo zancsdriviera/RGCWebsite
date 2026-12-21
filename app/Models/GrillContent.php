@@ -17,8 +17,8 @@ class GrillContent extends Model
 
     protected $casts = [
         'carousel_images' => 'array',
-        'menu_items' => 'array', // each item: ['name'=>'','price'=>'','image'=>'path.jpg', 'category_id'=>'1']
-        'menu_categories' => 'array', // each category: ['id'=>1, 'name'=>'Appetizers', 'description'=>'Starters...']
-        'gallery_images' => 'array', // NEW: array of image paths for gallery
+        'menu_items' => 'array', // each item: ['name'=>'','description'=>'','image'=>'path.jpg', 'category_id'=>'1']
+        'menu_categories' => 'array',
+        'gallery_images' => 'array',
     ];
 }

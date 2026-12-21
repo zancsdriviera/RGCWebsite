@@ -614,7 +614,9 @@
                                             <h6 class="card-title fw-bold mb-0">{{ $item['name'] ?? 'Unnamed Item' }}</h6>
                                             <span class="badge bg-secondary">{{ $categoryName }}</span>
                                         </div>
-                                        <p class="card-text text-muted mb-2">{{ $item['price'] ?? '₱0.00' }}</p>
+                                        <p class="card-text text-muted mb-2">
+                                            {{ $item['description'] ?? 'No description provided.' }}
+                                        </p>
                                         <div class="btn-group w-100" role="group">
                                             <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#updateMenuModal{{ $i }}">
@@ -651,9 +653,10 @@
                                                         value="{{ $item['name'] ?? '' }}" required>
                                                 </div>
                                                 <div class="mb-3">
-                                                    <label class="form-label">Price</label>
-                                                    <input type="text" name="price" class="form-control price-input"
-                                                        placeholder="Enter amount (e.g., 300 for ₱300.00)" required>
+                                                    <label class="form-label">Short Description</label>
+                                                    <textarea name="description" class="form-control" rows="3" maxlength="300"
+                                                        placeholder="Describe this menu item briefly..." required></textarea>
+                                                    <small class="text-muted">Maximum 300 characters.</small>
                                                 </div>
                                                 <div class="mb-3">
                                                     <label class="form-label">Category</label>
@@ -722,9 +725,10 @@
                                 <input type="text" name="name" class="form-control" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Price</label>
-                                <input type="text" name="price" class="form-control price-input"
-                                    placeholder="Enter amount (e.g., 300 for ₱300.00)" required>
+                                <label class="form-label">Short Description</label>
+                                <textarea name="description" class="form-control" rows="3" maxlength="300"
+                                    placeholder="Describe this menu item briefly..." required>{{ $item['description'] ?? '' }}</textarea>
+                                <small class="text-muted">Maximum 300 characters.</small>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Category</label>
@@ -834,9 +838,9 @@
                         // Handle both string and array formats
                         if (is_array($img)) {
                             // If it's an array, extract the path
-    $imagePath = $img['path'] ?? ($img['image'] ?? ($img[0] ?? ''));
-} else {
-    // If it's already a string
+                            $imagePath = $img['path'] ?? ($img['image'] ?? ($img[0] ?? ''));
+                        } else {
+                            // If it's already a string
                             $imagePath = $img;
                         }
 
@@ -1277,34 +1281,6 @@
                         });
                     }
                 }
-
-                // Setup for all price inputs
-                document.querySelectorAll('.price-input').forEach(input => {
-                    // When user leaves the field
-                    input.addEventListener('blur', function() {
-                        formatPesoSimple(this);
-                    });
-
-                    // When user types, allow only numbers
-                    input.addEventListener('input', function() {
-                        // Remove any non-numeric characters
-                        this.value = this.value.replace(/[^\d]/g, '');
-                    });
-
-                    // When user focuses, show raw number for editing
-                    input.addEventListener('focus', function() {
-                        const numericValue = this.value.replace(/[^\d.]/g, '').replace(/\.\d{2}$/, '');
-                        this.value = numericValue;
-                    });
-
-                    // Format initial value if it exists
-                    if (input.value) {
-                        // If value doesn't have peso sign, format it
-                        if (!input.value.includes('₱')) {
-                            formatPesoSimple(input);
-                        }
-                    }
-                });
 
                 // Category validation
                 setTimeout(() => {

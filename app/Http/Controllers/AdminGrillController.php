@@ -263,10 +263,10 @@ public function removeCategory(Request $request, $id)
     public function addMenuItem(Request $request)
     {
         $request->validate([
-            'name'  => 'required|string|max:191',
-            'price' => 'nullable|string|max:50',
+            'name' => 'required|string|max:191',
+            'description' => 'required|string|max:300',
             'category_id' => 'nullable|integer',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120', // 5MB = 5120KB
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $content = GrillContent::firstOrCreate([]);
@@ -290,8 +290,8 @@ public function removeCategory(Request $request, $id)
 
         // Build the item (keep same structure you use elsewhere)
         $newItem = [
-            'name'  => $request->input('name'),
-            'price' => $request->input('price') ?? '',
+            'name' => $request->input('name'),
+            'description' => $request->input('description'),
             'image' => $imagePath ?? '',
             'category_id' => $categoryId,
         ];
@@ -308,9 +308,9 @@ public function removeCategory(Request $request, $id)
     {
         $request->validate([
             'name' => 'nullable|string|max:191',
-            'price' => 'nullable|string|max:50',
+            'description' => 'required|string|max:300',
             'category_id' => 'nullable|integer',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120', // 5MB = 5120KB
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $content = GrillContent::firstOrCreate([]);
@@ -321,7 +321,8 @@ public function removeCategory(Request $request, $id)
         }
 
         $items[$index]['name'] = $request->input('name', $items[$index]['name'] ?? '');
-        $items[$index]['price'] = $request->input('price', $items[$index]['price'] ?? '');
+        $items[$index]['description'] = $request->input('description');
+        unset($items[$index]['price']);
         
         // Validate and update category
         $categoryId = $request->input('category_id');
